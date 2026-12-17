@@ -27,7 +27,7 @@ a{color:inherit}
 h1{margin:.15em 0 0;font-size:clamp(3.2rem,10.5vw,9rem);line-height:.92;letter-spacing:-.06em;font-weight:900}
 h1 .red{color:var(--kashima)}h1 .blue{color:var(--mito)}
 .lede{max-width:42em;margin:1rem 0 0;font-weight:700}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-top:2px solid var(--line)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(8,1fr);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-top:2px solid var(--line)}
 .tabs button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:var(--text-sm);font-weight:900;padding:.8rem .2rem calc(.8rem + env(safe-area-inset-bottom));cursor:pointer;position:relative;transition:color 180ms cubic-bezier(.22,1,.36,1)}
 .tabs button::before{content:"";position:absolute;top:-2px;left:18%;right:18%;height:4px;background:transparent;transition:background-color 180ms cubic-bezier(.22,1,.36,1)}
 .tabs button[aria-selected="true"]{color:var(--ink)}
@@ -128,7 +128,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
 <div class="masthead">
  <div class="dateline"><span>鹿島アントラーズ × 水戸ホーリーホック</span><span>J1リーグ第20節の週末</span></div>
  <h1>赤と<span class="blue">青</span>、<br><span class="red">茨城</span>の週末。</h1>
- <p class="lede">鹿島と水戸の次の試合、最近の結果、順位表、得点ランキング、ニュース、離脱者をまとめました。下のタブで切り替えて読めます。</p>
+ <p class="lede">鹿島と水戸の次の試合、最近の結果、順位表、得点ランキング、試合前ブリーフィング、ニュース、離脱者をまとめました。下のタブで切り替えて読めます。</p>
 </div>
 
 <main>
@@ -146,7 +146,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
     <div><div class="fixture">鹿島 vs 東京ヴェルディ</div><div class="count" data-countdown="2026-12-19T15:00:00+09:00"></div></div>
    </article>
   </div>
-  <p class="note">2試合の開始時刻は1時間ずれています。水戸戦から続けて追えます。</p>
+  <p class="note">開始は1時間違いで、試合時間が重なります。</p>
  </section>
  <section>
   <h2>今週末の見どころ</h2>
@@ -158,7 +158,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
    </div>
    <div>
     <h3 class="tag-k">鹿島</h3>
-    <p class="big">6試合ぶりの勝ちを、連勝につなげられるか。</p>
+    <p class="big">6試合ぶりの勝利を、連勝につなげられるか。</p>
     <p>鹿島は8位、勝ち点28。12月16日の町田戦に1対0で勝ち、リーグ戦の連敗を止めました。東京ヴェルディ戦はクラブ創設35周年記念マッチです。12月23日には天皇杯準々決勝の清水戦が待っています。</p>
    </div>
   </div>
@@ -247,11 +247,11 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
   <h2>次の試合の情報</h2>
   <p class="big">12月19日 14:00　水戸 vs FC東京</p>
   <p>水戸信用金庫スタジアム。年内最終戦で、リーグ後半戦の初戦です。配信はDAZN。天気は曇り、最高11度、最低4度の予報です。夜遅くに弱い雨の予報があるため、帰り道のために雨具があると安心です。</p>
-  <p>相手のFC東京は首位、勝ち点44。13勝5分け1敗で、開幕戦のあと18試合負けていません。水戸は降格圏と勝ち点2差の16位です。首位相手に勝ち点を積み、残留争いで優位に立ちたい試合です。</p>
+  <p>相手のFC東京は首位、勝ち点44。13勝5分け1敗で、開幕戦のあと18試合負けていません。水戸は16位で、降格圏の18位とは勝ち点2差です。首位相手に勝ち点を積み、残留争いで優位に立ちたい試合です。</p>
   <h3>注目の選手</h3>
   <div class="rows">
-   <div class="row"><span class="date">水戸</span><span class="match">木本恭生</span><span>DFながらチーム最多タイの5得点。11月度の月間MVPで、FC東京から今季加入した古巣戦です。</span></div>
-   <div class="row"><span class="date">水戸</span><span class="match">渡邉新太</span><span>チーム最多タイの5得点。名古屋戦で途中出場し、復帰を確認しました。</span></div>
+   <div class="row"><span class="date">水戸</span><span class="match">木本恭生</span><span>DFながらチーム最多タイの5得点。11月度の月間MVPを受賞しました。今季加入したFC東京との古巣対決です。</span></div>
+   <div class="row"><span class="date">水戸</span><span class="match">渡邉新太</span><span>チーム最多タイの5得点。名古屋戦で途中出場し、戦線に復帰しました。</span></div>
    <div class="row"><span class="date">水戸</span><span class="match">西原源樹</span><span>11月度の月間ヤングプレーヤー賞。神戸戦でJ1初ゴールを決めました。</span></div>
    <div class="row"><span class="date">相手</span><span class="match">長倉幹樹</span><span>11得点でFC東京の得点トップです。</span></div>
   </div>
@@ -321,7 +321,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
 <div class="panel" id="panel-standings">
 <section>
 <h2>J1リーグ順位表</h2>
-<p class="note">2026年12月18日時点。第19節終了時点の順位です。勝ち点の棒は首位を100として表示しています。</p>
+<p class="note">2026年12月18日時点。第19節終了時点の順位です。クラブ名の下の棒は、首位の勝ち点44を最大として表示しています。</p>
 <table>
 <thead><tr><th>順位</th><th class="team">クラブ</th><th>試合</th><th class="hide-sm">勝</th><th class="hide-sm">分</th><th class="hide-sm">負</th><th class="hide-sm">得点</th><th class="hide-sm">失点</th><th>得失点</th><th>勝ち点</th></tr></thead>
 <tbody id="standings-body"></tbody>
@@ -370,15 +370,78 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
 <p class="note">このページは個人の観戦メモです。試合日時や会場は変更されることがあるので、来場前に公式発表を確認してください。クラブ名や大会名は各権利者に帰属します。</p>
 </section>
 </div>
+
+<!-- ブリーフィング -->
+<div class="panel" id="panel-briefing">
+<section>
+<h2>試合前ブリーフィング</h2>
+<p class="note">12月19日の2試合について、対戦相手の状態、試合の意味、注目の選手、先発予想、出場できない選手、天気と放送をまとめました。先発は公式発表前の予想です。</p>
+</section>
+<section>
+<h2 class="tag-m">水戸 vs FC東京</h2>
+<p class="big">12月19日 14:00　水戸信用金庫スタジアム</p>
+<p>J1リーグ第20節。水戸のホームゲームで、年内最終戦です。リーグ後半戦の初戦でもあります。配信はDAZNです。</p>
+<h3>試合の意味</h3>
+<p>水戸は16位、勝ち点20です。降格圏の18位とは勝ち点2差しかありません。首位のFC東京から勝ち点を取れれば、残留争いで優位に立てます。</p>
+<h3>水戸の状態</h3>
+<p>直近5試合は3勝2分けで、負けていません。名古屋戦は1対1の引き分けでした。得点は18、失点は29です。</p>
+<h3>相手の状態</h3>
+<p>FC東京は首位、勝ち点44。13勝5分け1敗で、開幕戦に敗れたあと18試合負けていません。前節は福岡に3対1で逆転勝ちし、首位で折り返すことが決まりました。前回対戦では水戸が0対6で敗れましたが、ルヴァンカップでは1対0で勝っています。</p>
+<h3>注目の選手</h3>
+<div class="rows">
+<div class="row"><span class="date">水戸</span><span class="match">木本恭生</span><span>DFながらチーム最多タイの5得点。神戸、東京ヴェルディ、長崎と3試合連続で決勝点を決め、11月度の月間MVPに選ばれました。FC東京から今季加入したため、古巣との対戦です。</span></div>
+<div class="row"><span class="date">水戸</span><span class="match">渡邉新太</span><span>チーム最多タイの5得点。名古屋戦で途中出場し、復帰を確認しました。</span></div>
+<div class="row"><span class="date">水戸</span><span class="match">西原源樹</span><span>11月度の月間ヤングプレーヤー賞を受賞しました。神戸戦でJ1初ゴールを決めています。</span></div>
+<div class="row"><span class="date">FC東京</span><span class="match">長倉幹樹</span><span>11得点で、FC東京の得点トップです。</span></div>
+<div class="row"><span class="date">FC東京</span><span class="match">安斎颯馬</span><span>7得点。前節の福岡戦で2得点を決めました。</span></div>
+</div>
+<h3>先発予想（4-4-2）</h3>
+<p>ヤクブ・スウォビィク、フォファナ・マリック、大崎航詩、木本恭生、岡本一真、仙波大志、舩橋佑、末谷誓梧、鳥海芳樹、内野航太郎、山本隼大。</p>
+<p class="note">直近の名古屋戦の先発を基準にした予想です。真瀬拓海は出場停止を終えて復帰できるため、右サイドバックで先発する可能性があります。</p>
+<h3>出場できない選手</h3>
+<p>松原修平（右アキレス腱断裂）、河面旺成（左腓腹筋肉離れ）、岩﨑博（右脛骨疲労骨折）、板倉健太（C大阪戦で負傷し、公式の診断は未発表）。出場停止の選手はいません。</p>
+<h3>天気</h3>
+<p>水戸市は曇り、最高11度、最低4度の予報です。試合時間帯の降水確率は10%ですが、夜遅くに弱い雨の予報があります。帰り道のために雨具があると安心です。</p>
+<p><a href="https://www.jleague.jp/match/j1/2026/121903/">Jリーグ公式の試合ページ</a></p>
+</section>
+<section>
+<h2 class="tag-k">鹿島 vs 東京ヴェルディ</h2>
+<p class="big">12月19日 15:00　MUFGスタジアム</p>
+<p>J1リーグ第20節。鹿島のホームゲームで、クラブ創設35周年記念マッチです。年内最後のリーグ戦です。放送と配信はDAZN、NHK BS、エフエムかしまです。</p>
+<h3>試合の意味</h3>
+<p>鹿島は8位、勝ち点28です。首位のFC東京とは勝ち点16差があります。上位に浮上するためには連勝が必要です。相手の東京ヴェルディは降格圏の18位で、降格圏を脱出できるかどうかがかかっています。</p>
+<h3>鹿島の状態</h3>
+<p>12月16日の町田戦に1対0で勝ち、リーグ戦6試合ぶりの勝利を挙げました。得点は35、失点は32です。12月23日には天皇杯準々決勝の清水戦が待っています。</p>
+<h3>相手の状態</h3>
+<p>東京ヴェルディは18位、勝ち点18。4勝6分け9敗で、14得点28失点です。直近はG大阪に0対1で敗れ、京都に1対0で勝ち、町田に1対4で敗れました。リーグ戦の直近6試合で3得点と、得点が伸びていません。前回対戦は鹿島が2対0で勝っています。</p>
+<h3>注目の選手</h3>
+<div class="rows">
+<div class="row"><span class="date">鹿島</span><span class="match">レオ・セアラ</span><span>14得点で得点ランキング首位です。町田戦では途中出場から決勝点を決めました。</span></div>
+<div class="row"><span class="date">鹿島</span><span class="match">早川友基</span><span>町田戦で好セーブを連発し、無失点勝利に貢献しました。</span></div>
+<div class="row"><span class="date">鹿島</span><span class="match">チャヴリッチ</span><span>7得点でチーム2位です。町田戦は先発しました。</span></div>
+<div class="row"><span class="date">東京V</span><span class="match">溝口修平</span><span>DFながら6アシストで、リーグ2位タイです。鹿島から期限付き移籍中で、京都戦では決勝点をアシストしました。</span></div>
+<div class="row"><span class="date">東京V</span><span class="match">一美和成</span><span>チーム最多タイの2得点。京都戦で決勝点を決めました。</span></div>
+</div>
+<h3>先発予想（4-2-3-1）</h3>
+<p>早川友基、津久井佳祐、千田海人、関川郁万、小川諒也、三竿健斗、元砂晏翔仁ウデンバ、松村優太、マテウス・ブエノ、チャヴリッチ、レオ・セアラ。</p>
+<p class="note">直近の町田戦の先発を基準にした予想です。前線はレオ・セアラとチャヴリッチの起用を想定し、エウベルは控えに回る形です。植田直通は町田戦でベンチ入りしていたため、先発に復帰する可能性もあります。</p>
+<h3>出場できない選手</h3>
+<p>安西幸輝（左膝前十字靭帯損傷）、キム・テヒョン（右脛骨近位端骨折）、樋口雄太（右腓骨骨折）、鈴木優磨（広島戦で負傷交代し、町田戦はベンチ外。公式の診断は未発表）。出場停止の選手はいません。</p>
+<h3>天気</h3>
+<p>新宿区は晴れ時々曇り、最高12度、最低7度の予報です。試合時間帯の降水確率は低めですが、夜遅くに雨の予報があります。帰り道のために雨具があると安心です。</p>
+<p><a href="https://www.jleague.jp/match/j1/2026/121901/">Jリーグ公式の試合ページ</a></p>
+</section>
+</div>
 </main>
 
-<footer>茨城のサッカー。赤は鹿島、青は水戸。週末はこの順で追います。</footer>
+<footer>茨城のサッカーは、鹿島アントラーズと水戸ホーリーホックの試合情報をまとめた個人ページです。最終更新は2026年12月18日です。</footer>
 
 <nav class="tabs" aria-label="表示の切り替え">
 <button type="button" data-tab="home" aria-selected="true">ホーム</button>
 <button type="button" data-tab="kashima" aria-selected="false">鹿島</button>
 <button type="button" data-tab="mito" aria-selected="false">水戸</button>
 <button type="button" data-tab="matches" aria-selected="false">試合</button>
+<button type="button" data-tab="briefing" aria-selected="false">ブリーフィング</button>
 <button type="button" data-tab="standings" aria-selected="false">順位表</button>
 <button type="button" data-tab="news" aria-selected="false">ニュース</button>
 <button type="button" data-tab="absences" aria-selected="false">離脱</button>
