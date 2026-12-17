@@ -112,6 +112,29 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
  .hide-sm{display:none}
  th,td{padding:.5rem .25rem}
 }
+
+/* 商用品質の仕上げ: 名前の縦割れ防止、タブの1行表示、押した瞬間の反応 */
+.row{grid-template-columns:7rem minmax(10rem,auto) 1fr}
+.row .match{white-space:nowrap}
+.row .score{justify-self:end}
+.tabs button{white-space:nowrap;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
+.tabs button:active{transform:scale(.96)}
+.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:760px){
+ .tabs button{font-size:.72rem;padding:.75rem 0 calc(.75rem + env(safe-area-inset-bottom))}
+ .row{grid-template-columns:auto 1fr;column-gap:.8rem;row-gap:.25rem}
+ .row .date{grid-column:1}
+ .row .match{grid-column:2}
+ .row>span:last-child:not(.score){grid-column:1/-1;color:var(--muted)}
+ .row:has(.score){grid-template-columns:5.2rem 1fr auto}
+ .row:has(.score) .match{grid-column:2}
+ .row .score{grid-column:3}
+ .wordmark{font-size:1.15rem}
+ .updated{font-size:.78rem}
+ h1{font-size:clamp(2.6rem,13vw,3.4rem)}
+ section{padding:1.6rem 0}
+}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .panel.active{animation:none}
@@ -197,7 +220,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
    <div class="row"><span class="date">鹿島</span><span class="match">レオ・セアラ</span><span>14得点で得点ランキング首位。町田戦では途中出場から決勝点を決めました。</span></div>
    <div class="row"><span class="date">鹿島</span><span class="match">早川友基</span><span>町田戦で好セーブを連発し、無失点勝利に貢献しました。</span></div>
    <div class="row"><span class="date">鹿島</span><span class="match">チャヴリッチ</span><span>7得点でチーム2位です。</span></div>
-   <div class="row"><span class="date">相手</span><span class="match">溝口修平</span><span>DFながら6アシスト。鹿島から期限付き移籍中です。</span></div>
+   <div class="row"><span class="date">相手</span><span class="match">溝口修平は欠場</span><span>東京ヴェルディのDFで6アシストを記録していますが、鹿島から期限付き移籍中のため、この試合には出場できません。</span></div>
   </div>
  </section>
  <section>
@@ -419,7 +442,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var
 <div class="row"><span class="date">鹿島</span><span class="match">レオ・セアラ</span><span>14得点で得点ランキング首位です。町田戦では途中出場から決勝点を決めました。</span></div>
 <div class="row"><span class="date">鹿島</span><span class="match">早川友基</span><span>町田戦で好セーブを連発し、無失点勝利に貢献しました。</span></div>
 <div class="row"><span class="date">鹿島</span><span class="match">チャヴリッチ</span><span>7得点でチーム2位です。町田戦は先発しました。</span></div>
-<div class="row"><span class="date">東京V</span><span class="match">溝口修平</span><span>DFながら6アシストで、リーグ2位タイです。鹿島から期限付き移籍中で、京都戦では決勝点をアシストしました。</span></div>
+<div class="row"><span class="date">東京V</span><span class="match">溝口修平は欠場</span><span>DFながら6アシストでリーグ2位タイですが、鹿島から期限付き移籍中のため、この試合には出場できません。京都戦で決勝点をアシストした選手の不在は、東京ヴェルディにとって痛手です。</span></div>
 <div class="row"><span class="date">東京V</span><span class="match">一美和成</span><span>チーム最多タイの2得点。京都戦で決勝点を決めました。</span></div>
 </div>
 <h3>先発予想（4-2-3-1）</h3>
