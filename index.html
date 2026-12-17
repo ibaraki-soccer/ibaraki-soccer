@@ -4,182 +4,444 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>茨城のサッカー｜鹿島アントラーズと水戸ホーリーホック</title>
-<meta name="description" content="鹿島アントラーズと水戸ホーリーホックの次戦、結果、順位の見どころを一画面で追う、茨城のためのサッカー新聞。">
+<meta name="description" content="鹿島アントラーズと水戸ホーリーホックの次戦、結果、順位表、得点ランキング、ニュース、離脱者をまとめた茨城のサッカー新聞。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f4f1e8; --ink:#16130e; --muted:#5c564a; --line:#16130e;
-  --kashima:#c8102e; --kashima-deep:#7d0a1f; --mito:#1d4ed8; --mito-deep:#122f7a;
-  --text-heading:clamp(1.55rem,3.4vw,2.4rem); --text-body:1rem; --text-sm:.875rem;
+ --paper:#f4f1e8;--surface:#fffdf6;--ink:#16130e;--muted:#5c564a;--line:#16130e;--soft:#d8d1bf;
+ --kashima:#c8102e;--kashima-deep:#7d0a1f;--mito:#1d4ed8;--mito-deep:#122f7a;
+ --text-heading:clamp(1.5rem,3.2vw,2.3rem);--text-body:1rem;--text-sm:.875rem;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:var(--text-body);line-height:1.65;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:var(--text-body);line-height:1.65;font-variant-numeric:tabular-nums;padding-bottom:4.5rem}
 a{color:inherit}
-.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem clamp(1rem,4vw,3rem);background:var(--paper);border-bottom:3px solid var(--line)}
-.wordmark{font-weight:900;font-size:1.35rem;letter-spacing:-.04em;white-space:nowrap}
-.wordmark span{color:var(--kashima)} .wordmark b{color:var(--mito)}
-nav{display:flex;gap:1.1rem;font-size:var(--text-sm);font-weight:700}
-nav a{text-decoration:none} nav a:hover{text-decoration:underline;text-underline-offset:.25em}
-.masthead{padding:clamp(1.2rem,4vw,3rem) clamp(1rem,4vw,3rem) 0;border-bottom:3px solid var(--line)}
-.dateline{display:flex;justify-content:space-between;gap:1rem;font-size:var(--text-sm);font-weight:700}
-h1{margin:.1em 0 0;font-size:clamp(3.4rem,11vw,9.5rem);line-height:.92;letter-spacing:-.06em;font-weight:900}
-h1 .red{color:var(--kashima)} h1 .blue{color:var(--mito)}
-.lede{max-width:38em;margin:1rem 0 1.4rem;font-weight:700}
-.duel{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--line)}
-.side{padding:clamp(1.2rem,4vw,2.6rem);color:#fff;min-height:19rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem clamp(1rem,4vw,3rem);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:3px solid var(--line)}
+.wordmark{font-weight:900;font-size:1.3rem;letter-spacing:-.04em;white-space:nowrap}
+.wordmark span{color:var(--kashima)}.wordmark b{color:var(--mito)}
+.updated{font-size:var(--text-sm);font-weight:700;color:var(--muted);white-space:nowrap}
+.masthead{padding:clamp(1rem,3.5vw,2.4rem) clamp(1rem,4vw,3rem) 1.2rem}
+.dateline{display:flex;justify-content:space-between;gap:1rem;font-size:var(--text-sm);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+h1{margin:.15em 0 0;font-size:clamp(3.2rem,10.5vw,9rem);line-height:.92;letter-spacing:-.06em;font-weight:900}
+h1 .red{color:var(--kashima)}h1 .blue{color:var(--mito)}
+.lede{max-width:42em;margin:1rem 0 0;font-weight:700}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-top:2px solid var(--line)}
+.tabs button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:var(--text-sm);font-weight:900;padding:.8rem .2rem calc(.8rem + env(safe-area-inset-bottom));cursor:pointer;position:relative;transition:color 180ms cubic-bezier(.22,1,.36,1)}
+.tabs button::before{content:"";position:absolute;top:-2px;left:18%;right:18%;height:4px;background:transparent;transition:background-color 180ms cubic-bezier(.22,1,.36,1)}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs button[aria-selected="true"]::before{background:var(--ink)}
+.tabs button[data-tab="kashima"][aria-selected="true"]{color:var(--kashima)}
+.tabs button[data-tab="kashima"][aria-selected="true"]::before{background:var(--kashima)}
+.tabs button[data-tab="mito"][aria-selected="true"]{color:var(--mito)}
+.tabs button[data-tab="mito"][aria-selected="true"]::before{background:var(--mito)}
+main{padding:0 clamp(1rem,4vw,3rem) 2rem;max-width:76rem;margin:0 auto}
+.panel{display:none}
+.panel.active{display:block;animation:rise 240ms cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{padding:2rem 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 1.1rem;font-size:var(--text-heading);line-height:1.2;letter-spacing:-.03em;font-weight:900}
+h3{margin:0 0 .5rem;font-size:var(--text-body);font-weight:900}
+.duel{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--line)}
+.side{padding:clamp(1.1rem,3.5vw,2.2rem);color:#fff;min-height:17rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem}
 .side.kashima{background:linear-gradient(160deg,var(--kashima) 0 62%,var(--kashima-deep) 62% 100%)}
 .side.mito{background:linear-gradient(200deg,var(--mito) 0 62%,var(--mito-deep) 62% 100%)}
 .club{font-size:var(--text-heading);font-weight:900;letter-spacing:-.03em;line-height:1.15}
 .fixture{font-size:var(--text-heading);font-weight:900;line-height:1.25;letter-spacing:-.02em}
-.when{font-size:var(--text-sm);font-weight:700}
-.count{font-size:var(--text-sm);font-weight:700}
-main{padding:0 clamp(1rem,4vw,3rem) 3rem}
-section{padding:2.4rem 0;border-bottom:1px solid var(--line)}
-h2{margin:0 0 1.2rem;font-size:var(--text-heading);line-height:1.2;letter-spacing:-.03em;font-weight:900}
-.switch{display:inline-flex;border:2px solid var(--line);margin-bottom:1.2rem}
-.switch button{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--text-sm);font-weight:900;padding:.55rem 1rem;cursor:pointer;transition:background-color 180ms cubic-bezier(.22,1,.36,1),color 180ms cubic-bezier(.22,1,.36,1)}
-.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.when,.count,.venue{font-size:var(--text-sm);font-weight:700}
 .rows{border-top:2px solid var(--line)}
-.row{display:grid;grid-template-columns:9rem 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid #b9b2a2}
+.row{display:grid;grid-template-columns:8.5rem 1fr auto;gap:1rem;align-items:baseline;padding:.9rem 0;border-bottom:1px solid var(--soft)}
 .row .date{font-size:var(--text-sm);font-weight:700;color:var(--muted)}
 .row .match{font-weight:900}
 .row .score{font-size:var(--text-heading);font-weight:900;letter-spacing:-.03em}
-.tag-k{color:var(--kashima)} .tag-m{color:var(--mito)}
+.tag-k{color:var(--kashima)}.tag-m{color:var(--mito)}
 .note{max-width:65ch;color:var(--muted)}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem)}
-.columns h3{margin:0 0 .6rem;font-size:var(--text-body);font-weight:900}
-.columns p{margin:0}
-.big{font-size:var(--text-heading);font-weight:900;line-height:1.3;letter-spacing:-.02em}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,5vw,3.5rem)}
+.big{font-size:var(--text-heading);font-weight:900;line-height:1.3;letter-spacing:-.02em;margin:.2rem 0 .6rem}
+.clubhead{color:#fff;padding:clamp(1.2rem,4vw,2.4rem);margin-top:1rem}
+.clubhead.kashima{background:linear-gradient(150deg,var(--kashima) 0 65%,var(--kashima-deep) 65% 100%)}
+.clubhead.mito{background:linear-gradient(210deg,var(--mito) 0 65%,var(--mito-deep) 65% 100%)}
+.clubhead .name{font-size:clamp(2rem,6vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:1}
+.clubhead .meta{font-weight:700;margin-top:.6rem}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);margin:1.2rem 0}
+.stat{padding:1rem;border-right:1px solid var(--soft)}
+.stat:last-child{border-right:0}
+.stat .num{font-size:var(--text-heading);font-weight:900;line-height:1.1}
+.stat .label{font-size:var(--text-sm);font-weight:700;color:var(--muted)}
+.form{display:flex;gap:.35rem;margin:.4rem 0 1rem}
+.form span{width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-size:var(--text-sm);font-weight:900;color:#fff}
+.form .W{background:#1a7f37}.form .D{background:#8a8378}.form .L{background:#b42318}
+table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+th,td{padding:.55rem .4rem;text-align:right;border-bottom:1px solid var(--soft);white-space:nowrap}
+th{font-weight:900;border-bottom:2px solid var(--line)}
+td.team,th.team{text-align:left;font-weight:700;white-space:normal}
+tr.hl-k td{background:#fbe9ec;font-weight:900}
+tr.hl-m td{background:#e3ebfd;font-weight:900}
+.bar{height:.45rem;background:var(--soft);margin-top:.25rem}
+.bar i{display:block;height:100%}
+.ranklist{border-top:2px solid var(--line)}
+.rankrow{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.8rem;padding:.65rem 0;border-bottom:1px solid var(--soft);align-items:baseline}
+.rankrow .pos{font-weight:900;color:var(--muted)}
+.rankrow .val{font-size:var(--text-heading);font-weight:900}
+.pitch{background:linear-gradient(180deg,#1e7a3c,#176331);color:#fff;padding:1.2rem;position:relative;overflow:hidden}
+.pitch::before{content:"";position:absolute;inset:1rem;border:2px solid rgb(255 255 255/.55);pointer-events:none}
+.pitch::after{content:"";position:absolute;left:1rem;right:1rem;top:50%;border-top:2px solid rgb(255 255 255/.55);pointer-events:none}
+.lineup{position:relative;z-index:1;display:grid;gap:.9rem;text-align:center;font-weight:900}
+.lineup .line{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.1rem}
+.lineup .formation{font-size:var(--text-sm)}
+.newsitem{padding:1rem 0;border-bottom:1px solid var(--soft)}
+.newsitem a{font-weight:900;text-decoration:none}
+.newsitem a:hover{text-decoration:underline;text-underline-offset:.25em}
+.newsitem .meta{font-size:var(--text-sm);color:var(--muted);font-weight:700}
+.newsitem p{margin:.3rem 0 0;color:var(--muted)}
+.absence{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--soft)}
+.absence .player{font-weight:900}
+.absence .detail{color:var(--muted)}
+.absence .since{font-size:var(--text-sm);font-weight:700;color:var(--muted);white-space:nowrap}
 .sources{font-size:var(--text-sm)}
-.sources li{margin:.35rem 0}
-footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var(--muted)}
+footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:var(--text-sm);color:var(--muted);max-width:76rem;margin:0 auto}
 .hidden{display:none}
-@media (max-width:720px){
-  nav{display:none}
-  .duel,.columns{grid-template-columns:1fr}
-  .side{min-height:15rem}
-  .row{grid-template-columns:6.5rem 1fr auto;gap:.7rem}
-  .dateline{flex-direction:column;gap:0}
+@media (max-width:760px){
+ .duel,.columns{grid-template-columns:1fr}
+ .side{min-height:14rem}
+ .statgrid{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .row{grid-template-columns:6.2rem 1fr auto;gap:.7rem}
+ .dateline{flex-direction:column;gap:0}
+ .hide-sm{display:none}
+ th,td{padding:.5rem .25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .switch button{transition:none}
+ html{scroll-behavior:auto}
+ .panel.active{animation:none}
+ .tabs button,.tabs button::before{transition:none}
 }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="wordmark">茨城の<span>サッ</span><b>カー</b></div>
-  <nav aria-label="ページ内">
-    <a href="#next">次戦</a><a href="#results">結果</a><a href="#watch">見どころ</a><a href="#sources">出典</a>
-  </nav>
+ <div class="wordmark">茨城の<span>サッ</span><b>カー</b></div>
+ <div class="updated">2026年12月18日更新</div>
 </header>
 
 <div class="masthead">
-  <div class="dateline"><span>鹿島アントラーズ × 水戸ホーリーホック</span><span>2026年12月18日更新</span></div>
-  <h1>赤と<span class="blue">青</span>、<br><span class="red">茨城</span>の週末。</h1>
-  <p class="lede">鹿島と水戸の次の試合、最近の結果、今週末の見どころをまとめました。</p>
-</div>
-
-<div class="duel" id="next" aria-label="次戦">
-  <article class="side mito">
-    <div>
-      <div class="club">水戸ホーリーホック</div>
-      <div class="when">12月19日 14:00 キックオフ</div>
-    </div>
-    <div>
-      <div class="fixture">水戸 vs FC東京</div>
-      <div class="count" data-countdown="2026-12-19T14:00:00+09:00"></div>
-    </div>
-  </article>
-  <article class="side kashima">
-    <div>
-      <div class="club">鹿島アントラーズ</div>
-      <div class="when">12月19日 15:00 キックオフ</div>
-    </div>
-    <div>
-      <div class="fixture">鹿島 vs 東京ヴェルディ</div>
-      <div class="count" data-countdown="2026-12-19T15:00:00+09:00"></div>
-    </div>
-  </article>
+ <div class="dateline"><span>鹿島アントラーズ × 水戸ホーリーホック</span><span>J1リーグ第20節の週末</span></div>
+ <h1>赤と<span class="blue">青</span>、<br><span class="red">茨城</span>の週末。</h1>
+ <p class="lede">鹿島と水戸の次の試合、最近の結果、順位表、得点ランキング、ニュース、離脱者をまとめました。下のタブで切り替えて読めます。</p>
 </div>
 
 <main>
-  <section id="results">
-    <h2>直近の結果</h2>
-    <div class="switch" role="group" aria-label="クラブで絞る">
-      <button type="button" data-filter="all" aria-pressed="true">両方</button>
-      <button type="button" data-filter="kashima" aria-pressed="false">鹿島</button>
-      <button type="button" data-filter="mito" aria-pressed="false">水戸</button>
-    </div>
-    <div class="rows">
-      <div class="row" data-club="kashima"><span class="date">12月16日</span><span class="match"><span class="tag-k">鹿島</span> vs 町田</span><span class="score">1–0</span></div>
-      <div class="row" data-club="kashima"><span class="date">12月13日</span><span class="match">広島 vs <span class="tag-k">鹿島</span></span><span class="score">3–1</span></div>
-      <div class="row" data-club="mito"><span class="date">12月13日</span><span class="match">名古屋 vs <span class="tag-m">水戸</span></span><span class="score">1–1</span></div>
-      <div class="row" data-club="kashima"><span class="date">12月9日・天皇杯</span><span class="match"><span class="tag-k">鹿島</span> vs C大阪</span><span class="score">2–0</span></div>
-      <div class="row" data-club="mito"><span class="date">12月5日</span><span class="match">C大阪 vs <span class="tag-m">水戸</span></span><span class="score">1–1</span></div>
-      <div class="row" data-club="kashima"><span class="date">12月5日</span><span class="match">千葉 vs <span class="tag-k">鹿島</span></span><span class="score">3–2</span></div>
-    </div>
-    <p class="note">鹿島は町田戦の1–0で連敗を止めました。水戸は名古屋で勝ち点1を持ち帰っています。</p>
-  </section>
+<!-- ホーム -->
+<div class="panel active" id="panel-home">
+ <section>
+  <h2>次の試合</h2>
+  <div class="duel">
+   <article class="side mito">
+    <div><div class="club">水戸ホーリーホック</div><div class="when">12月19日 14:00 キックオフ</div><div class="venue">水戸信用金庫スタジアム</div></div>
+    <div><div class="fixture">水戸 vs FC東京</div><div class="count" data-countdown="2026-12-19T14:00:00+09:00"></div></div>
+   </article>
+   <article class="side kashima">
+    <div><div class="club">鹿島アントラーズ</div><div class="when">12月19日 15:00 キックオフ</div><div class="venue">MUFGスタジアム</div></div>
+    <div><div class="fixture">鹿島 vs 東京ヴェルディ</div><div class="count" data-countdown="2026-12-19T15:00:00+09:00"></div></div>
+   </article>
+  </div>
+  <p class="note">2試合の開始時刻は1時間ずれています。水戸戦から続けて追えます。</p>
+ </section>
+ <section>
+  <h2>今週末の見どころ</h2>
+  <div class="columns">
+   <div>
+    <h3 class="tag-m">水戸</h3>
+    <p class="big">首位相手に、勝ち点を積めるか。</p>
+    <p>水戸は16位、勝ち点20。直近5試合は3勝2分けで負けていません。相手のFC東京は首位で、開幕戦のあと18試合負けなしです。前回対戦は0対6で敗れましたが、ルヴァンカップでは1対0で勝っています。</p>
+   </div>
+   <div>
+    <h3 class="tag-k">鹿島</h3>
+    <p class="big">6試合ぶりの勝ちを、連勝につなげられるか。</p>
+    <p>鹿島は8位、勝ち点28。12月16日の町田戦に1対0で勝ち、リーグ戦の連敗を止めました。東京ヴェルディ戦はクラブ創設35周年記念マッチです。12月23日には天皇杯準々決勝の清水戦が待っています。</p>
+   </div>
+  </div>
+ </section>
+ <section>
+  <h2>最近の結果</h2>
+  <div class="rows">
+   <div class="row"><span class="date">12月16日</span><span class="match"><span class="tag-k">鹿島</span> vs 町田</span><span class="score">1–0</span></div>
+   <div class="row"><span class="date">12月13日</span><span class="match">広島 vs <span class="tag-k">鹿島</span></span><span class="score">3–1</span></div>
+   <div class="row"><span class="date">12月13日</span><span class="match">名古屋 vs <span class="tag-m">水戸</span></span><span class="score">1–1</span></div>
+   <div class="row"><span class="date">12月9日 天皇杯</span><span class="match"><span class="tag-k">鹿島</span> vs C大阪</span><span class="score">2–0</span></div>
+   <div class="row"><span class="date">12月5日</span><span class="match">C大阪 vs <span class="tag-m">水戸</span></span><span class="score">1–1</span></div>
+   <div class="row"><span class="date">12月5日</span><span class="match">千葉 vs <span class="tag-k">鹿島</span></span><span class="score">3–2</span></div>
+  </div>
+ </section>
+</div>
 
-  <section id="watch">
-    <h2>週末の見どころ</h2>
-    <div class="columns">
-      <div>
-        <h3 class="tag-m">水戸</h3>
-        <p class="big">首位級の相手に、どこまで前で奪えるか。</p>
-        <p>FC東京戦は14時開始。鹿島戦と1時間ずれているので、茨城の2試合を続けて追えます。</p>
-      </div>
-      <div>
-        <h3 class="tag-k">鹿島</h3>
-        <p class="big">町田戦の勝ちを、連勝につなげられるか。</p>
-        <p>東京ヴェルディ戦のあとは、12月23日に天皇杯準々決勝の清水戦が待っています。</p>
-      </div>
-    </div>
-  </section>
+<!-- 鹿島 -->
+<div class="panel" id="panel-kashima">
+ <div class="clubhead kashima"><div class="name">鹿島アントラーズ</div><div class="meta">J1リーグ 8位　勝ち点28　8勝4分け7敗　35得点32失点</div></div>
+ <div class="statgrid">
+  <div class="stat"><div class="num">8位</div><div class="label">順位（19試合）</div></div>
+  <div class="stat"><div class="num">28</div><div class="label">勝ち点</div></div>
+  <div class="stat"><div class="num">35</div><div class="label">得点</div></div>
+  <div class="stat"><div class="num">+3</div><div class="label">得失点差</div></div>
+ </div>
+ <h3>直近5試合</h3>
+ <div class="form" aria-label="直近5試合は引き分け、引き分け、負け、負け、勝ち"><span class="D">分</span><span class="D">分</span><span class="L">負</span><span class="L">負</span><span class="W">勝</span></div>
+ <section>
+  <h2>次の試合の情報</h2>
+  <p class="big">12月19日 15:00　鹿島 vs 東京ヴェルディ</p>
+  <p>MUFGスタジアム。クラブ創設35周年記念マッチで、年内最後のリーグ戦です。放送と配信はDAZN、NHK BS、エフエムかしま。天気は晴れ時々曇り、最高12度、最低7度の予報です。夜遅くに雨の予報があるため、帰り道のために雨具があると安心です。</p>
+  <p>相手の東京ヴェルディは18位、勝ち点18。直近6試合で3得点と、得点が伸びていません。前回対戦は鹿島が2対0で勝っています。</p>
+  <h3>注目の選手</h3>
+  <div class="rows">
+   <div class="row"><span class="date">鹿島</span><span class="match">レオ・セアラ</span><span>14得点で得点ランキング首位。町田戦では途中出場から決勝点を決めました。</span></div>
+   <div class="row"><span class="date">鹿島</span><span class="match">早川友基</span><span>町田戦で好セーブを連発し、無失点勝利に貢献しました。</span></div>
+   <div class="row"><span class="date">鹿島</span><span class="match">チャヴリッチ</span><span>7得点でチーム2位です。</span></div>
+   <div class="row"><span class="date">相手</span><span class="match">溝口修平</span><span>DFながら6アシスト。鹿島から期限付き移籍中です。</span></div>
+  </div>
+ </section>
+ <section>
+  <h2>先発予想</h2>
+  <p class="note">公式発表前の予想です。直近の町田戦を基準にしています。</p>
+  <div class="pitch"><div class="lineup">
+   <div class="formation">4-2-3-1</div>
+   <div class="line"><span>レオ・セアラ</span></div>
+   <div class="line"><span>松村優太</span><span>マテウス・ブエノ</span><span>チャヴリッチ</span></div>
+   <div class="line"><span>三竿健斗</span><span>元砂晏翔仁ウデンバ</span></div>
+   <div class="line"><span>津久井佳祐</span><span>千田海人</span><span>関川郁万</span><span>小川諒也</span></div>
+   <div class="line"><span>早川友基</span></div>
+  </div></div>
+ </section>
+ <section>
+  <h2>得点とアシスト</h2>
+  <div class="columns">
+   <div><h3>得点</h3><div class="ranklist">
+    <div class="rankrow"><span class="pos">1</span><span>レオ・セアラ（FW）</span><span class="val">14</span></div>
+    <div class="rankrow"><span class="pos">2</span><span>チャヴリッチ（FW）</span><span class="val">7</span></div>
+    <div class="rankrow"><span class="pos">3</span><span>エウベル（FW）</span><span class="val">3</span></div>
+    <div class="rankrow"><span class="pos">4</span><span>松村優太（MF）</span><span class="val">2</span></div>
+   </div></div>
+   <div><h3>アシスト</h3><div class="ranklist">
+    <div class="rankrow"><span class="pos">1</span><span>鈴木優磨（FW）</span><span class="val">6</span></div>
+    <div class="rankrow"><span class="pos">2</span><span>小川諒也（DF）</span><span class="val">3</span></div>
+    <div class="rankrow"><span class="pos">2</span><span>松村優太（MF）</span><span class="val">3</span></div>
+    <div class="rankrow"><span class="pos">4</span><span>三竿健斗（MF）</span><span class="val">2</span></div>
+    <div class="rankrow"><span class="pos">4</span><span>柴崎岳（MF）</span><span class="val">2</span></div>
+   </div></div>
+  </div>
+ </section>
+</div>
 
-  <section>
-    <h2>その先の日程</h2>
-    <div class="rows">
-      <div class="row"><span class="date">12月23日 19:00</span><span class="match">天皇杯準々決勝 <span class="tag-k">鹿島</span> vs 清水</span><span class="score">→</span></div>
-      <div class="row"><span class="date">2027年2月9日 19:00</span><span class="match">ACLE 大田ハナ・シチズン vs <span class="tag-k">鹿島</span></span><span class="score">→</span></div>
-      <div class="row"><span class="date">2027年2月13日</span><span class="match"><span class="tag-k">鹿島</span> vs <span class="tag-m">水戸</span></span><span class="score">→</span></div>
-    </div>
-  </section>
+<!-- 水戸 -->
+<div class="panel" id="panel-mito">
+ <div class="clubhead mito"><div class="name">水戸ホーリーホック</div><div class="meta">J1リーグ 16位　勝ち点20　5勝5分け9敗　18得点29失点</div></div>
+ <div class="statgrid">
+  <div class="stat"><div class="num">16位</div><div class="label">順位（19試合）</div></div>
+  <div class="stat"><div class="num">20</div><div class="label">勝ち点</div></div>
+  <div class="stat"><div class="num">18</div><div class="label">得点</div></div>
+  <div class="stat"><div class="num">−11</div><div class="label">得失点差</div></div>
+ </div>
+ <h3>直近5試合</h3>
+ <div class="form" aria-label="直近5試合は勝ち、勝ち、勝ち、引き分け、引き分け"><span class="W">勝</span><span class="W">勝</span><span class="W">勝</span><span class="D">分</span><span class="D">分</span></div>
+ <section>
+  <h2>次の試合の情報</h2>
+  <p class="big">12月19日 14:00　水戸 vs FC東京</p>
+  <p>水戸信用金庫スタジアム。年内最終戦で、リーグ後半戦の初戦です。配信はDAZN。天気は曇り、最高11度、最低4度の予報です。夜遅くに弱い雨の予報があるため、帰り道のために雨具があると安心です。</p>
+  <p>相手のFC東京は首位、勝ち点44。13勝5分け1敗で、開幕戦のあと18試合負けていません。水戸は降格圏と勝ち点2差の16位です。首位相手に勝ち点を積み、残留争いで優位に立ちたい試合です。</p>
+  <h3>注目の選手</h3>
+  <div class="rows">
+   <div class="row"><span class="date">水戸</span><span class="match">木本恭生</span><span>DFながらチーム最多タイの5得点。11月度の月間MVPで、FC東京から今季加入した古巣戦です。</span></div>
+   <div class="row"><span class="date">水戸</span><span class="match">渡邉新太</span><span>チーム最多タイの5得点。名古屋戦で途中出場し、復帰を確認しました。</span></div>
+   <div class="row"><span class="date">水戸</span><span class="match">西原源樹</span><span>11月度の月間ヤングプレーヤー賞。神戸戦でJ1初ゴールを決めました。</span></div>
+   <div class="row"><span class="date">相手</span><span class="match">長倉幹樹</span><span>11得点でFC東京の得点トップです。</span></div>
+  </div>
+ </section>
+ <section>
+  <h2>先発予想</h2>
+  <p class="note">公式発表前の予想です。直近の名古屋戦を基準にしています。</p>
+  <div class="pitch"><div class="lineup">
+   <div class="formation">4-4-2</div>
+   <div class="line"><span>ヤクブ・スウォビィク</span><span>フォファナ・マリック</span><span>大崎航詩</span><span>木本恭生</span><span>岡本一真</span><span>仙波大志</span></div>
+   <div class="line"><span>舩橋佑</span><span>末谷誓梧</span><span>鳥海芳樹</span><span>内野航太郎</span><span>山本隼大</span></div>
+  </div></div>
+ </section>
+ <section>
+  <h2>得点とアシスト</h2>
+  <div class="columns">
+   <div><h3>得点</h3><div class="ranklist">
+    <div class="rankrow"><span class="pos">1</span><span>木本恭生（DF）</span><span class="val">5</span></div>
+    <div class="rankrow"><span class="pos">1</span><span>渡邉新太（FW）</span><span class="val">5</span></div>
+    <div class="rankrow"><span class="pos">3</span><span>加藤千尋（MF）</span><span class="val">2</span></div>
+    <div class="rankrow"><span class="pos">4</span><span>真瀬拓海（DF）</span><span class="val">1</span></div>
+    <div class="rankrow"><span class="pos">4</span><span>鳥海芳樹（MF）</span><span class="val">1</span></div>
+   </div></div>
+   <div><h3>アシスト</h3><div class="ranklist">
+    <div class="rankrow"><span class="pos">1</span><span>舩橋佑（MF）</span><span class="val">3</span></div>
+    <div class="rankrow"><span class="pos">2</span><span>鳥海芳樹（MF）</span><span class="val">2</span></div>
+    <div class="rankrow"><span class="pos">2</span><span>仙波大志（MF）</span><span class="val">2</span></div>
+    <div class="rankrow"><span class="pos">2</span><span>谷口海斗（FW）</span><span class="val">2</span></div>
+    <div class="rankrow"><span class="pos">5</span><span>大森渚生（DF）</span><span class="val">1</span></div>
+   </div></div>
+  </div>
+ </section>
+</div>
 
-  <section id="sources">
-    <h2>出典</h2>
-    <ul class="sources">
-      <li><a href="https://www.jleague.jp/">Jリーグ公式</a></li>
-      <li><a href="https://www.antlers.co.jp/">鹿島アントラーズ公式</a></li>
-      <li><a href="https://www.mito-hollyhock.net/">水戸ホーリーホック公式</a></li>
-      <li><a href="https://www.jfa.jp/">日本サッカー協会公式</a></li>
-    </ul>
-    <p class="note">このページは個人の観戦メモです。試合日時や会場は変更されることがあるので、来場前に公式発表を確認してください。クラブ名や大会名は各権利者に帰属します。</p>
-  </section>
+<!-- 試合 -->
+<div class="panel" id="panel-matches">
+<section>
+<h2>これからの試合</h2>
+<div class="rows">
+<div class="row"><span class="date">12月19日 14:00</span><span class="match"><span class="tag-m">水戸</span> vs FC東京</span><span>J1第20節</span></div>
+<div class="row"><span class="date">12月19日 15:00</span><span class="match"><span class="tag-k">鹿島</span> vs 東京ヴェルディ</span><span>J1第20節</span></div>
+<div class="row"><span class="date">12月23日 19:00</span><span class="match">清水 vs <span class="tag-k">鹿島</span></span><span>天皇杯準々決勝</span></div>
+<div class="row"><span class="date">12月27日 15:05</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯準決勝</span></div>
+<div class="row"><span class="date">2027年1月1日</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯決勝</span></div>
+<div class="row"><span class="date">2027年2月9日 19:00</span><span class="match">大田ハナ・シチズン vs <span class="tag-k">鹿島</span></span><span>ACLE</span></div>
+<div class="row"><span class="date">2027年2月13日</span><span class="match"><span class="tag-k">鹿島</span> vs <span class="tag-m">水戸</span></span><span>茨城対決</span></div>
+</div>
+<p class="note">天皇杯準決勝と決勝は、鹿島が勝ち進んだ場合の日程です。会場は準々決勝がメルカリスタジアム、準決勝がフクダ電子アリーナ、決勝がMUFGスタジアムです。</p>
+</section>
+<section>
+<h2>最近の結果</h2>
+<div class="rows">
+<div class="row"><span class="date">12月16日</span><span class="match"><span class="tag-k">鹿島</span> vs 町田</span><span class="score">1–0</span></div>
+<div class="row"><span class="date">12月13日</span><span class="match">広島 vs <span class="tag-k">鹿島</span></span><span class="score">3–1</span></div>
+<div class="row"><span class="date">12月13日</span><span class="match">名古屋 vs <span class="tag-m">水戸</span></span><span class="score">1–1</span></div>
+<div class="row"><span class="date">12月9日 天皇杯</span><span class="match"><span class="tag-k">鹿島</span> vs C大阪</span><span class="score">2–0</span></div>
+<div class="row"><span class="date">12月5日</span><span class="match">C大阪 vs <span class="tag-m">水戸</span></span><span class="score">1–1</span></div>
+<div class="row"><span class="date">12月5日</span><span class="match">千葉 vs <span class="tag-k">鹿島</span></span><span class="score">3–2</span></div>
+<div class="row"><span class="date">12月2日 ACLE</span><span class="match">ポートFC vs <span class="tag-k">鹿島</span></span><span class="score">1–1</span></div>
+<div class="row"><span class="date">11月29日</span><span class="match"><span class="tag-m">水戸</span> vs 長崎</span><span class="score">1–0</span></div>
+<div class="row"><span class="date">11月28日</span><span class="match"><span class="tag-k">鹿島</span> vs 岡山</span><span class="score">1–1</span></div>
+</div>
+</section>
+</div>
+
+<!-- 順位表 -->
+<div class="panel" id="panel-standings">
+<section>
+<h2>J1リーグ順位表</h2>
+<p class="note">2026年12月18日時点。第19節終了時点の順位です。勝ち点の棒は首位を100として表示しています。</p>
+<table>
+<thead><tr><th>順位</th><th class="team">クラブ</th><th>試合</th><th class="hide-sm">勝</th><th class="hide-sm">分</th><th class="hide-sm">負</th><th class="hide-sm">得点</th><th class="hide-sm">失点</th><th>得失点</th><th>勝ち点</th></tr></thead>
+<tbody id="standings-body"></tbody>
+</table>
+</section>
+</div>
+
+<!-- ニュース -->
+<div class="panel" id="panel-news">
+<section>
+<h2>ニュース</h2>
+<div id="news-list"></div>
+<p class="note">見出しを押すと、出典の記事が開きます。</p>
+</section>
+</div>
+
+<!-- 離脱 -->
+<div class="panel" id="panel-absences">
+<section>
+<h2>離脱中の選手</h2>
+<div class="columns">
+<div>
+<h3 class="tag-k">鹿島</h3>
+<div class="absence"><div><div class="player">鈴木優磨</div><div class="detail">12月13日の広島戦で交代し、町田戦はベンチ外でした。公式の診断は発表されていません。</div></div><span class="since">12月13日</span></div>
+<div class="absence"><div><div class="player">樋口雄太</div><div class="detail">右腓骨骨折。11月7日のFC東京戦で負傷しました。</div></div><span class="since">11月12日発表</span></div>
+<div class="absence"><div><div class="player">キム・テヒョン</div><div class="detail">右脛骨近位端骨折。10月24日の柏戦で負傷しました。</div></div><span class="since">10月29日発表</span></div>
+<div class="absence"><div><div class="player">安西幸輝</div><div class="detail">左膝前十字靭帯損傷。7月18日のキャンプで負傷しました。</div></div><span class="since">7月21日発表</span></div>
+</div>
+<div>
+<h3 class="tag-m">水戸</h3>
+<div class="absence"><div><div class="player">板倉健太</div><div class="detail">12月5日のC大阪戦で負傷交代し、名古屋戦はメンバー外でした。公式の診断は発表されていません。</div></div><span class="since">12月5日</span></div>
+<div class="absence"><div><div class="player">松原修平</div><div class="detail">右アキレス腱断裂。11月20日の練習で負傷し、同日に手術を受けました。</div></div><span class="since">11月21日発表</span></div>
+<div class="absence"><div><div class="player">河面旺成</div><div class="detail">左腓腹筋肉離れ。10月4日の練習で負傷しました。</div></div><span class="since">10月12日発表</span></div>
+<div class="absence"><div><div class="player">岩﨑博</div><div class="detail">右脛骨疲労骨折。7月8日の練習で負傷しました。</div></div><span class="since">7月12日発表</span></div>
+</div>
+</div>
+</section>
+<section>
+<h2>出典</h2>
+<ul class="sources">
+<li><a href="https://www.jleague.jp/">Jリーグ公式</a></li>
+<li><a href="https://www.antlers.co.jp/">鹿島アントラーズ公式</a></li>
+<li><a href="https://www.mito-hollyhock.net/">水戸ホーリーホック公式</a></li>
+<li><a href="https://www.jfa.jp/">日本サッカー協会公式</a></li>
+</ul>
+<p class="note">このページは個人の観戦メモです。試合日時や会場は変更されることがあるので、来場前に公式発表を確認してください。クラブ名や大会名は各権利者に帰属します。</p>
+</section>
+</div>
 </main>
 
 <footer>茨城のサッカー。赤は鹿島、青は水戸。週末はこの順で追います。</footer>
 
+<nav class="tabs" aria-label="表示の切り替え">
+<button type="button" data-tab="home" aria-selected="true">ホーム</button>
+<button type="button" data-tab="kashima" aria-selected="false">鹿島</button>
+<button type="button" data-tab="mito" aria-selected="false">水戸</button>
+<button type="button" data-tab="matches" aria-selected="false">試合</button>
+<button type="button" data-tab="standings" aria-selected="false">順位表</button>
+<button type="button" data-tab="news" aria-selected="false">ニュース</button>
+<button type="button" data-tab="absences" aria-selected="false">離脱</button>
+</nav>
+
 <script>
-const buttons=[...document.querySelectorAll('[data-filter]')];
-const rows=[...document.querySelectorAll('[data-club]')];
-buttons.forEach(button=>button.addEventListener('click',()=>{
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  rows.forEach(row=>row.classList.toggle('hidden',button.dataset.filter!=='all'&&row.dataset.club!==button.dataset.filter));
-}));
+const standings=[
+[1,"FC東京",19,13,5,1,43,12,31,44,""],
+[2,"柏レイソル",19,12,2,5,35,23,12,38,""],
+[3,"FC町田ゼルビア",19,10,7,2,37,14,23,37,""],
+[4,"サンフレッチェ広島",19,10,5,4,40,19,21,35,""],
+[5,"ヴィッセル神戸",18,10,3,5,30,20,10,33,""],
+[6,"横浜F・マリノス",19,7,10,2,27,19,8,31,""],
+[7,"川崎フロンターレ",19,9,4,6,35,28,7,31,""],
+[8,"鹿島アントラーズ",19,8,4,7,35,32,3,28,"hl-k"],
+[9,"ファジアーノ岡山",19,7,5,7,21,24,-3,26,""],
+[10,"浦和レッズ",19,7,3,9,26,37,-11,24,""],
+[11,"名古屋グランパス",19,6,5,8,19,25,-6,23,""],
+[12,"京都サンガF.C.",18,6,4,8,26,29,-3,22,""],
+[13,"ガンバ大阪",19,5,7,7,20,26,-6,22,""],
+[14,"ジェフユナイテッド千葉",19,6,4,9,25,32,-7,22,""],
+[15,"清水エスパルス",19,6,4,9,17,30,-13,22,""],
+[16,"水戸ホーリーホック",19,5,5,9,18,29,-11,20,"hl-m"],
+[17,"セレッソ大阪",19,4,7,8,21,37,-16,19,""],
+[18,"東京ヴェルディ",19,4,6,9,14,28,-14,18,""],
+[19,"V・ファーレン長崎",19,3,6,10,20,28,-8,15,""],
+[20,"アビスパ福岡",19,2,2,15,16,33,-17,8,""]
+];
+document.getElementById("standings-body").innerHTML=standings.map(r=>{
+const color=r[10]==="hl-k"?"var(--kashima)":r[10]==="hl-m"?"var(--mito)":"#8a8378";
+return `<tr class="${r[10]}"><td>${r[0]}</td><td class="team">${r[1]}<div class="bar"><i style="width:${Math.round(r[9]/44*100)}%;background:${color}"></i></div></td><td>${r[2]}</td><td class="hide-sm">${r[3]}</td><td class="hide-sm">${r[4]}</td><td class="hide-sm">${r[5]}</td><td class="hide-sm">${r[6]}</td><td class="hide-sm">${r[7]}</td><td>${r[8]>0?"+"+r[8]:r[8]}</td><td>${r[9]}</td></tr>`;
+}).join("");
+
+const news=[
+["水戸","12月17日","水戸ホーリーホックがJリーグ11月度月間表彰3部門受賞　クラブ初の快挙","木本恭生が月間MVP、西原源樹が月間ヤングプレーヤー賞、森直樹監督が月間監督賞を受賞しました。","https://news.yahoo.co.jp/articles/af5c7edef1e625b29ea3404e06f8d55f6003487a"],
+["鹿島","12月17日","鹿島が6試合ぶり勝利で8位浮上。首位FC東京とは勝点16差","町田戦の勝利で8位に浮上しました。","https://www.soccerdigestweb.com/news/detail/id=200927?mobileapp=1"],
+["鹿島","12月17日","『目の前の試合に全力』J1王者の鹿島、35周年試合へ抱負　19日に国立で東京V戦","チケットの発券は約5万6000枚。ホーム最多の6万人を目指しています。","https://www.sankei.com/article/20261217-DTOBDUQTGNK5JAC3AZHZNUCCHY/"],
+["水戸","12月17日","水戸ホーリーホックの試合予想が、リニューアルした「QUESTPARK」でさらに楽しく","12月19日のFC東京戦から、ホームゲームを対象にした試合予想を実施します。","https://www.mito-hollyhock.net/news/p=56786/"],
+["水戸","12月17日","道の駅ブース出店のお知らせ","FC東京戦の当日、道の駅ブースを10時30分から14時まで出店します。","https://www.mito-hollyhock.net/news/p=56728/"],
+["鹿島","12月17日","クラブ創設35周年記念ユニフォーム（半袖）のクラブハウス販売見送りのお知らせ","12月19日の東京ヴェルディ戦当日は、事前抽選の当選者だけが購入できます。","https://www.antlers.co.jp/blogs/news/261217s8o81z"],
+["水戸","12月17日","「もう一度、サッカーを純粋に楽しむ」。水戸で情熱を取り戻した木本恭生、3試合連続決勝弾でJ1月間MVPに輝くまで","3試合連続で決勝ゴールを決め、11月度の月間MVPに輝いた木本恭生の特集です。","https://www.footballista.jp/regular/240218"],
+["鹿島","12月17日","鹿島GK早川友基『このサッカーを一生はできない』町田に競り勝つも慢心なし","鈴木優磨らの東京ヴェルディ戦出場は不透明と報じられています。","https://news.yahoo.co.jp/articles/fd7d34ac934b44a9a665514ec6f3208294ee332d"]
+];
+document.getElementById("news-list").innerHTML=news.map(n=>
+`<article class="newsitem"><div class="meta"><span class="${n[0]==="鹿島"?"tag-k":"tag-m"}">${n[0]}</span>　${n[1]}</div><a href="${n[4]}" target="_blank" rel="noopener">${n[2]}</a><p>${n[3]}</p></article>`
+).join("");
+
+const tabButtons=[...document.querySelectorAll("[data-tab]")];
+function showTab(name){
+tabButtons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));
+document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));
+window.scrollTo({top:0,behavior:"smooth"});
+}
+tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+
 function tick(){
-  const now=Date.now();
-  document.querySelectorAll('[data-countdown]').forEach(el=>{
-    const diff=new Date(el.dataset.countdown).getTime()-now;
-    if(diff<=0){el.textContent='キックオフ時刻を過ぎました';return}
-    const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000);
-    el.textContent='キックオフまで '+h+'時間'+String(m).padStart(2,'0')+'分';
-  });
+const now=Date.now();
+document.querySelectorAll("[data-countdown]").forEach(el=>{
+const diff=new Date(el.dataset.countdown).getTime()-now;
+if(diff<=0){el.textContent="キックオフ時刻を過ぎました";return}
+const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000);
+el.textContent="キックオフまで "+h+"時間"+String(m).padStart(2,"0")+"分";
+});
 }
 tick();setInterval(tick,60000);
 </script>
