@@ -135,6 +135,13 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
  h1{font-size:clamp(2.6rem,13vw,3.4rem)}
  section{padding:1.6rem 0}
 }
+
+.lineup .line{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:center}
+.lineup .line span{white-space:nowrap;text-align:center}
+@media (max-width:760px){
+ .pitch{padding:.9rem .5rem}
+ .lineup{gap:1.1rem;font-size:.8rem;letter-spacing:-.03em}
+}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .panel.active{animation:none}
