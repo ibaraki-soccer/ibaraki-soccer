@@ -16,13 +16,11 @@ function teamRank(key,p){const vals=team.players.map(x=>x[key]??-1);const v=p[ke
 
 function renderTeams(){
  $("#mkTeams").innerHTML=teams.map(t=>`<button type="button" class="mk-team${t.slug===team.slug?" on":""}" data-slug="${t.slug}" style="--club:${t.color}" aria-pressed="${t.slug===team.slug}">
-  <span class="mk-team-rank">${t.rank}位</span><span class="mk-team-name">${esc(t.short)}</span><span class="mk-team-pts">勝点${t.pts}</span></button>`).join("");
+  <span class="mk-team-rank">${t.rank}位</span><span class="mk-team-name">${esc(t.short)}</span><span class="mk-team-pts">勝ち点${t.pts}</span></button>`).join("");
  $("#mkTeams").querySelectorAll(".mk-team").forEach(b=>b.addEventListener("click",()=>{
   team=teams.find(t=>t.slug===b.dataset.slug);current=null;
   $("#mkDetail").classList.add("mk-hidden");$("#mkList").classList.remove("mk-hidden");
   renderTeams();renderList();
-const hm=location.hash.match(/^#player-([a-z]+)-(\d+)$/);
-if(hm){const t=teams.find(x=>x.slug===hm[1]);if(t){team=t;renderTeams();renderList();openPlayer(hm[2]);}}
  }));
 }
 function card(p){
@@ -30,13 +28,13 @@ function card(p){
  return `<button type="button" class="mk-card" data-id="${p.id}" aria-label="${esc(p.name)}のページを開く">
   <span class="mk-avatar" aria-hidden="true">${esc(initials(p))}</span>
   <span class="mk-card-main"><span class="mk-card-name"><span class="mk-no">${p.no??"—"}</span>${esc(p.name)}</span>
-  <span class="mk-card-sub">${esc(p.origin||"")} ・ ${esc(DETAIL_LABEL[p.detail]||p.pos)}${p.hg?" ・ クラブ育成":""}</span></span>
+  <span class="mk-card-sub">${esc(p.origin||"")} ・ ${esc(DETAIL_LABEL[p.detail]||p.pos)}${p.hg?" ・ ホームグロウン":""}</span></span>
   <span class="mk-mini"><span><strong>${p.apps}</strong><span>試合</span></span><span><strong>${p.goals}</strong><span>得点</span></span><span><strong>${p.assists??"—"}</strong><span>アシスト</span></span></span>
   <span class="mk-age"><strong>${a??"—"}</strong><span>年齢</span></span></button>`;
 }
 function renderList(){
  $("#mkTeamHead").innerHTML=`<div class="mk-hero" style="--club:${team.color}">
-  <div><p class="mk-kicker">J1 ${team.rank}位 ・ 勝点${team.pts} ・ ${team.w}勝${team.d}分け${team.l}敗</p>
+  <div><p class="mk-kicker">J1 ${team.rank}位 ・ 勝ち点${team.pts} ・ ${team.w}勝${team.d}分け${team.l}敗</p>
   <h3>${esc(team.name)}</h3><p class="mk-lead">登録選手${team.players.length}名をポジション別に掲載。選手を選ぶと、プロフィール、試合、スタッツ、成績と選手紹介が開きます。</p></div>
   <div class="mk-hero-stats"><div><strong>${team.players.length}</strong><span>登録選手</span></div><div><strong>${team.gf}</strong><span>得点</span></div><div><strong>${team.ga}</strong><span>失点</span></div><div><strong>${team.rank}位</strong><span>J1順位</span></div></div></div>`;
  const q=$("#mkSearch").value.trim().toLowerCase(),sort=$("#mkSort").value;
@@ -72,7 +70,7 @@ function profileTab(p){
  const fields=[[p.h?p.h+" cm":"—","身長"],[a!=null?a+" 歳":"—","年齢"],[p.origin||"—","出身地"],[p.no??"—","背番号"],[DETAIL_LABEL[p.detail]||p.pos,"ポジション"],[p.w?p.w+" kg":"—","体重"]];
  if(p.foot&&p.foot!=="—")fields.push([p.foot,"利き足"]);
  if(p.nat)fields.push([p.nat,"国籍"]);
- return `<div class="mk-season"><div><strong>${p.apps}</strong><span>試合</span></div><div><strong>${p.goals}</strong><span>ゴール</span></div><div><strong>${p.assists??"—"}</strong><span>アシスト</span></div><div><strong>${esc(mins(p))}</strong><span>出場時間</span></div></div>
+ return `<div class="mk-season"><div><strong>${p.apps}</strong><span>試合</span></div><div><strong>${p.goals}</strong><span>得点</span></div><div><strong>${p.assists??"—"}</strong><span>アシスト</span></div><div><strong>${esc(mins(p))}</strong><span>出場時間</span></div></div>
  <div class="mk-profile-grid">${fields.map(f=>`<div><strong>${esc(f[0])}</strong><span>${esc(f[1])}</span></div>`).join("")}</div>
  <div class="mk-two"><div class="mk-box"><h4>ポジション</h4><p class="mk-pos-main">● 主要ポジション<br><strong>${esc(DETAIL_LABEL[p.detail]||p.pos)}</strong></p>${pitch(p)}</div>
  <div class="mk-box"><h4>選手紹介</h4><p class="mk-headline">${esc(p.headline)}</p>${p.intro.map(x=>`<p>${esc(x)}</p>`).join("")}
@@ -80,7 +78,7 @@ function profileTab(p){
 }
 function matchesTab(p){
  return `<div class="mk-box"><h4>今季の出場</h4>
- <div class="mk-season"><div><strong>${team.played}</strong><span>チーム試合数</span></div><div><strong>${p.apps}</strong><span>出場</span></div><div><strong>${p.goals}</strong><span>ゴール</span></div><div><strong>${esc(mins(p))}</strong><span>出場時間</span></div></div>
+ <div class="mk-season"><div><strong>${team.played}</strong><span>チーム試合数</span></div><div><strong>${p.apps}</strong><span>出場</span></div><div><strong>${p.goals}</strong><span>得点</span></div><div><strong>${esc(mins(p))}</strong><span>出場時間</span></div></div>
  <p>${esc(team.name)}はJ1 ${team.played}試合で${team.w}勝${team.d}分け${team.l}敗、${team.rank}位（勝ち点${team.pts}）です。${esc(p.name.replace(/\s/g,""))}はそのうち${p.apps}試合に出場しています。</p>
  <p class="mk-note">試合ごとの出場時間は、公式集計の範囲外のため掲載していません。成績は2026年12月17日時点です。</p></div>`;
 }
