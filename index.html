@@ -684,6 +684,16 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
 function tick(){
 const now=Date.now();
+// 次の試合はキックオフが早い順に並べる
+document.querySelectorAll(".duel").forEach(duel=>{
+ const cards=[...duel.children];
+ cards.sort((a,b)=>{
+  const ta=a.querySelector("[data-countdown]")?.dataset.countdown||"9999";
+  const tb=b.querySelector("[data-countdown]")?.dataset.countdown||"9999";
+  return ta<tb?-1:ta>tb?1:0;
+ });
+ cards.forEach(c=>duel.appendChild(c));
+});
 document.querySelectorAll("[data-countdown]").forEach(el=>{
 const diff=new Date(el.dataset.countdown).getTime()-now;
 if(diff<=0){el.textContent="キックオフ時刻を過ぎました";return}
