@@ -78,7 +78,7 @@ function profileTab(p){
 function matchesTab(p){
  return `<div class="mk-box"><h4>今季の出場</h4>
  <div class="mk-season"><div><strong>${team.played}</strong><span>チーム試合数</span></div><div><strong>${p.apps}</strong><span>出場</span></div><div><strong>${p.goals}</strong><span>得点</span></div></div>
- <p>${esc(team.name)}はJ1 ${team.played}試合で${team.w}勝${team.d}分け${team.l}敗、${team.rank}位（勝ち点${team.pts}）です。${esc(p.name.replace(/\s/g,""))}はそのうち${p.apps}試合に出場しています。</p></div>`;
+ <p>${esc(team.name)}はJ1 ${team.played}試合で${team.w}勝${team.d}分け${team.l}敗、${team.rank}位（勝ち点${team.pts}）です。${p.apps?esc(p.name.replace(/\s/g,""))+"はそのうち"+p.apps+"試合に出場しています。":esc(p.name.replace(/\s/g,""))+"の今季のJ1出場はまだありません。"}</p></div>`;
 }
 function statsTab(p){
  const rows=[["シュート総数（枠内シュート総数）","シュート"],["ゴール期待値","ゴール期待値"],["チャンスクリエイト総数","チャンスクリエイト"],["クロス総数（クロス成功率）","クロス"],["パス総数（パス成功率）","パス"],["ドリブル総数（ドリブル成功率）","ドリブル"],["タックル総数（タックル成功率）","タックル"],["インターセプト総数","インターセプト"],["クリア総数","クリア"],["デュエル勝利総数","デュエル勝利"],["空中戦勝利数（空中戦勝率）","空中戦勝利"],["総走行距離","総走行距離"],["総スプリント回数","スプリント"],["トップスピード","トップスピード km/h"],["クリーンシート総数","クリーンシート"],["セーブ総数 (セーブ率)","セーブ"],["PA内シュートセーブ率","PA内セーブ率"],["クロスキャッチ率","クロスキャッチ率"],["被ファウル総数","被ファウル"],["警告数","警告"],["退場数","退場"]];
@@ -93,7 +93,7 @@ function recordTab(p){
  return `<div class="mk-box"><h4>成績</h4>
  <table class="mk-table"><thead><tr><th>大会</th><th>出場</th><th>得点</th><th>アシスト</th></tr></thead>
  <tbody><tr><td>J1リーグ 2026/27</td><td>${p.apps}</td><td>${p.goals}</td><td>${p.assists??"—"}</td></tr></tbody></table>
- <div class="mk-ranks"><div><strong>チーム内 ${teamRank("apps",p)}位</strong><span>出場</span></div><div><strong>チーム内 ${teamRank("goals",p)}位</strong><span>得点</span></div><div><strong>チーム内 ${teamRank("assists",p)}位</strong><span>アシスト</span></div></div>
+ <div class="mk-ranks"><div><strong>${p.apps?"チーム内 "+teamRank("apps",p)+"位":"—"}</strong><span>出場</span></div><div><strong>${p.apps?"チーム内 "+teamRank("goals",p)+"位":"—"}</strong><span>得点</span></div><div><strong>${p.apps&&p.assists!=null?"チーム内 "+teamRank("assists",p)+"位":"—"}</strong><span>アシスト</span></div></div>
  <p>${esc(team.name)}は${team.rank}位、勝ち点${team.pts}（${team.w}勝${team.d}分け${team.l}敗、${team.gf}得点${team.ga}失点）です。</p></div>`;
 }
 function renderDetail(){
