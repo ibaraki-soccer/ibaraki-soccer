@@ -381,6 +381,20 @@ section p.note,section p.big,section p:has(>a:only-child){text-indent:0}
  th:nth-child(10),td:nth-child(10){width:3.9rem}
  td.team{line-height:1.45}
 }
+
+/* 横はみ出し防止 */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,table{max-width:100%}
+.topbar,main,footer,.tabs{max-width:100%}
+.duel,.columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.statgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.duel>*,.columns>*,.statgrid>*,.row>*,.rankrow>*,.absence>*{min-width:0}
+h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label,.gamelink,.sources a,.rankrow>span{overflow-wrap:anywhere}
+@media (max-width:760px){
+ .duel,.columns{grid-template-columns:minmax(0,1fr)}
+ .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .clubhead .name{font-size:clamp(1.7rem,7.6vw,3.3rem)}
+}
 </style>
 </head>
 <body>
