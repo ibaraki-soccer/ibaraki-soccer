@@ -1,0 +1,90 @@
+/* J1選手名鑑 */
+.mk-hidden{display:none!important}
+#panel-meikan .mk-teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin:0 0 1.1rem}
+.mk-team{appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:.55rem .3rem;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:.05rem;min-height:4.6rem;transition:transform 120ms ease,border-color 160ms ease,box-shadow 160ms ease;-webkit-tap-highlight-color:transparent}
+.mk-team:active{transform:scale(.96)}
+.mk-team.on{border-color:var(--club);box-shadow:inset 0 -6px 0 var(--club),0 10px 22px rgb(16 24 40/.14)}
+.mk-team-rank{font-size:.78rem;font-weight:800;color:var(--muted)}
+.mk-team-name{font-size:1.02rem;font-weight:900;line-height:1.25}
+.mk-team-pts{font-size:.78rem;font-weight:700;color:var(--muted)}
+.mk-hero{position:relative;overflow:hidden;border-radius:var(--radius);color:#fff;padding:1.6rem;background:linear-gradient(125deg,#0b0e13,var(--club) 130%);box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2rem;align-items:center}
+.mk-hero h3{margin:.15rem 0 .4rem;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
+.mk-kicker{font-weight:800;letter-spacing:.08em;font-size:.9rem;opacity:.92;margin:0}
+.mk-lead{margin:0;max-width:42rem}
+.mk-hero-stats{display:grid;grid-template-columns:repeat(2,minmax(5.2rem,1fr));gap:.6rem}
+.mk-hero-stats div{background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.35);border-radius:14px;padding:.7rem .8rem;text-align:center}
+.mk-hero-stats strong{display:block;font-size:1.55rem;line-height:1.15}
+.mk-hero-stats span{font-size:.82rem;font-weight:700}
+.mk-toolbar{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.mk-toolbar input,.mk-toolbar select{font:inherit;font-size:1rem;padding:.7rem .9rem;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:3.2rem}
+.mk-toolbar input{flex:1 1 14rem}
+.mk-pos-head{display:flex;align-items:baseline;gap:.7rem;margin:1.4rem 0 .6rem}
+.mk-pos-head h4{margin:0;font-size:1.25rem}
+.mk-pos-en{font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.mk-pos-head span:last-child{margin-left:auto;color:var(--muted);font-weight:700;font-size:.9rem}
+.mk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.mk-card{appearance:none;border:1px solid var(--line);background:#fff;border-radius:16px;padding:.8rem .9rem;cursor:pointer;font:inherit;text-align:left;display:flex;align-items:center;gap:.8rem;min-height:4.8rem;transition:transform 120ms ease,box-shadow 160ms ease;-webkit-tap-highlight-color:transparent}
+.mk-card:active{transform:scale(.98)}
+.mk-card:hover{box-shadow:var(--shadow)}
+.mk-avatar{flex:0 0 auto;width:3.1rem;height:3.1rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#171d27,#39424d);color:#fff;font-weight:900;font-size:1rem}
+.mk-avatar-lg{width:4.6rem;height:4.6rem;font-size:1.5rem;background:rgb(255 255 255/.18);border:2px solid rgb(255 255 255/.6)}
+.mk-card-main{flex:1;min-width:0}
+.mk-card-name{display:block;font-weight:900;font-size:1.08rem;line-height:1.35}
+.mk-no{color:var(--muted);margin-right:.45rem}
+.mk-card-sub{display:block;color:var(--muted);font-size:.88rem;font-weight:600;line-height:1.45}
+.mk-mini{display:flex;gap:.7rem;text-align:center}
+.mk-mini strong{display:block;font-size:1.15rem;line-height:1.15}
+.mk-mini span span,.mk-age span{font-size:.72rem;color:var(--muted);font-weight:700}
+.mk-age{text-align:center;min-width:2.4rem}
+.mk-age strong{display:block;font-size:1.15rem;line-height:1.15}
+.mk-empty{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem}
+.mk-detail-head{border-radius:var(--radius);color:#fff;padding:1.2rem 1.3rem;background:linear-gradient(125deg,#0b0e13,var(--club) 135%);box-shadow:var(--shadow)}
+.mk-back{appearance:none;border:1px solid rgb(255 255 255/.55);background:rgb(255 255 255/.12);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:.45rem 1rem;cursor:pointer;min-height:2.8rem}
+.mk-back:active{transform:scale(.96)}
+.mk-detail-main{display:flex;align-items:center;gap:1rem;margin-top:1rem}
+.mk-detail-main h3{margin:0;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.2}
+.mk-detail-main p{margin:.3rem 0 0;font-weight:700}
+.mk-prevnext{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem}
+.mk-prevnext button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer;padding:.4rem 0;min-height:2.6rem}
+.mk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:1rem 0;position:sticky;top:4.2rem;z-index:5;background:var(--bg);padding:.4rem 0}
+.mk-tabs button{white-space:nowrap;font-size:.95rem;appearance:none;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:800;border-radius:12px;padding:.75rem .2rem;cursor:pointer;min-height:3.2rem;box-shadow:0 4px 14px rgb(16 24 40/.10)}
+.mk-tabs button.on{background:#101318;color:#fff;box-shadow:inset 0 -5px 0 #e01030}
+.mk-tabs button:active{transform:scale(.97)}
+.mk-season{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}
+.mk-season div,.mk-profile-grid div,.mk-ranks div{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:1rem .7rem;text-align:center}
+.mk-season strong{display:block;font-size:1.7rem;line-height:1.15}
+.mk-season span,.mk-profile-grid span,.mk-ranks span{color:var(--muted);font-weight:700;font-size:.86rem}
+.mk-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}
+.mk-profile-grid strong{display:block;font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}
+.mk-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem;align-items:start}
+.mk-box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.4rem;margin:0 0 1rem}
+.mk-box h4{margin:0 0 .8rem;font-size:1.3rem}
+.mk-headline{font-weight:900;font-size:1.12rem;line-height:1.6}
+.mk-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.mk-tags span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem;font-weight:800;font-size:.86rem}
+.mk-pitch{position:relative;aspect-ratio:4/5;max-width:21rem;margin:.8rem auto 0;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(180deg,#176b3a 0 12.5%,#145e33 12.5% 25%)}
+.mk-pitch-lines{position:absolute;inset:4%;border:2px solid rgb(255 255 255/.75);border-radius:6px}
+.mk-pitch-lines::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgb(255 255 255/.75)}
+.mk-pitch-lines::after{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border:2px solid rgb(255 255 255/.75);border-radius:50%;transform:translate(-50%,-50%)}
+.mk-pitch-dot{position:absolute;transform:translate(-50%,-50%);background:#e01030;color:#fff;font-weight:900;border-radius:999px;padding:.35rem .85rem;box-shadow:0 8px 20px rgb(0 0 0/.35);z-index:2}
+.mk-note{color:var(--muted);font-size:.95rem}
+.mk-stats{display:grid;gap:.55rem}
+.mk-stat-row{display:grid;grid-template-columns:minmax(7.5rem,1fr) minmax(5rem,2fr) auto;gap:.8rem;align-items:center}
+.mk-bar{height:.65rem;background:#e3e9f1;border-radius:999px;overflow:hidden}
+.mk-bar i{display:block;height:100%;background:linear-gradient(90deg,#123f9e,#e01030);border-radius:999px}
+.mk-table{margin:0 0 1rem}
+.mk-ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}
+.mk-ranks strong{display:block;font-size:1.2rem}
+@media (max-width:760px){
+ #panel-meikan .mk-teams{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mk-grid{grid-template-columns:minmax(0,1fr)}
+ .mk-hero{grid-template-columns:minmax(0,1fr)}
+ .mk-hero-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mk-two{grid-template-columns:minmax(0,1fr)}
+ .mk-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mk-season strong{font-size:1.3rem}
+ .mk-mini{gap:.45rem}
+ .mk-tabs{top:3.8rem}
+}
+@media (prefers-reduced-motion:reduce){.mk-team,.mk-card,.mk-back,.mk-tabs button{transition:none}}
+@media (max-width:760px){.mk-tabs button{font-size:.82rem;padding:.75rem 0}.mk-season strong{font-size:1.15rem;white-space:nowrap}.mk-season span{white-space:nowrap;font-size:.78rem}}
