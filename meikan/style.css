@@ -50,7 +50,7 @@
 .mk-tabs button{white-space:nowrap;font-size:.95rem;appearance:none;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:800;border-radius:12px;padding:.75rem .2rem;cursor:pointer;min-height:3.2rem;box-shadow:0 4px 14px rgb(16 24 40/.10)}
 .mk-tabs button.on{background:#101318;color:#fff;box-shadow:inset 0 -5px 0 #e01030}
 .mk-tabs button:active{transform:scale(.97)}
-.mk-season{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}
+.mk-season{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}
 .mk-season div,.mk-profile-grid div,.mk-ranks div{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:1rem .7rem;text-align:center}
 .mk-season strong{display:block;font-size:1.7rem;line-height:1.15}
 .mk-season span,.mk-profile-grid span,.mk-ranks span{color:var(--muted);font-weight:700;font-size:.86rem}
