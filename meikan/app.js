@@ -44,7 +44,7 @@ function renderList(){
   wrap.innerHTML=["GK","DF","MF","FW"].map(pos=>{
    const g=list.filter(p=>p.pos===pos).sort((x,y)=>(x.no??999)-(y.no??999));
    if(!g.length)return"";
-   return `<div class="mk-pos-group"><div class="mk-pos-head"><span class="mk-pos-en">${pos}</span><h4>${POS_LABEL[pos]}</h4><span>${g.length}名 ・ 年齢</span></div><div class="mk-grid">${g.map(card).join("")}</div></div>`;
+   return `<div class="mk-pos-group"><div class="mk-pos-head"><span class="mk-pos-en">${pos}</span><h4>${POS_LABEL[pos]}</h4><span>${g.length}名</span></div><div class="mk-grid">${g.map(card).join("")}</div></div>`;
   }).join("");
  }else{
   const key={no:p=>p.no??999,goals:p=>-p.goals,apps:p=>-p.apps,assists:p=>-(p.assists??-1),age:p=>age(p.dob)??999}[sort];
