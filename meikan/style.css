@@ -87,4 +87,19 @@
  .mk-tabs{top:3.8rem}
 }
 @media (prefers-reduced-motion:reduce){.mk-team,.mk-card,.mk-back,.mk-tabs button{transition:none}}
-@media (max-width:760px){.mk-tabs button{font-size:.82rem;padding:.75rem 0}.mk-season strong{font-size:1.15rem;white-space:nowrap}.mk-season span{white-space:nowrap;font-size:.78rem}}
+@media (max-width:760px){
+ .mk-tabs button{font-size:.82rem;padding:.75rem 0}
+ .mk-box{padding:1.15rem .9rem}
+ .mk-season{gap:.45rem}
+ .mk-season div{min-width:0;padding:.85rem .2rem}
+ .mk-season strong{font-size:1.15rem;white-space:nowrap}
+ .mk-season span{display:block;white-space:nowrap;font-size:.68rem;line-height:1.4;letter-spacing:0}
+ .mk-ranks div{min-width:0;padding:.85rem .2rem}
+ .mk-ranks strong{white-space:nowrap;font-size:1rem}
+ .mk-ranks span{display:block;white-space:nowrap;font-size:.72rem}
+ .mk-profile-grid div{min-width:0;padding:.85rem .4rem}
+}
+@media (max-width:340px){
+ .mk-season{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mk-season span{font-size:.78rem}
+}
