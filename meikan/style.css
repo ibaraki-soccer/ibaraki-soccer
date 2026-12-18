@@ -103,3 +103,36 @@
  .mk-season{grid-template-columns:repeat(2,minmax(0,1fr))}
  .mk-season span{font-size:.78rem}
 }
+/* チーム画面の数字カード: 言葉の途中で折らない */
+.mk-hero-stats div{min-width:0}
+.mk-hero-stats strong{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.mk-hero-stats span{display:block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;line-height:1.45}
+.mk-team-name,.mk-team-rank,.mk-team-pts{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.mk-mini strong,.mk-mini span span,.mk-age strong,.mk-age span{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+@media (max-width:760px){
+ .mk-hero{padding:1.25rem 1rem;gap:1rem}
+ .mk-hero-stats{gap:.45rem}
+ .mk-hero-stats div{padding:.65rem .15rem}
+ .mk-hero-stats strong{font-size:1.28rem}
+ .mk-hero-stats span{font-size:.72rem;letter-spacing:0}
+ .mk-team{padding:.55rem .1rem}
+ .mk-team-name{font-size:.92rem}
+ .mk-team-rank,.mk-team-pts{font-size:.72rem}
+}
+@media (max-width:340px){
+ .mk-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mk-hero-stats strong{font-size:1.45rem}
+ .mk-hero-stats span{font-size:.82rem}
+}
+/* 選手カード: 名前と所属表示を言葉の途中で折らない */
+.mk-card-name,.mk-card-sub{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:760px){
+ .mk-card{gap:.55rem;padding:.75rem .7rem}
+ .mk-avatar{width:2.55rem;height:2.55rem;font-size:.88rem}
+ .mk-card-name{font-size:1rem}
+ .mk-card-sub{font-size:.8rem}
+ .mk-mini{gap:.4rem}
+ .mk-mini strong,.mk-age strong{font-size:1rem}
+ .mk-mini span span,.mk-age span{font-size:.64rem}
+ .mk-age{min-width:1.9rem}
+}
