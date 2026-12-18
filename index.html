@@ -108,22 +108,23 @@ p{margin:.6rem 0}
 .side.mito{
  background:
   radial-gradient(24rem 16rem at 115% -20%,rgb(125 180 255/.55),transparent 60%),
-  repeating-linear-gradient(115deg,rgb(255 255 255/.07) 0 3px,transparent 3px 30px),
+  repeating-linear-gradient(115deg,rgb(255 255 255/.045) 0 3px,transparent 3px 30px),
   linear-gradient(135deg,var(--mito-deep),var(--mito) 52%,var(--mito-bright));
  box-shadow:0 18px 38px rgb(18 63 158/.38);
 }
 .side.kashima{
  background:
   radial-gradient(24rem 16rem at 115% -20%,rgb(255 130 150/.50),transparent 60%),
-  repeating-linear-gradient(115deg,rgb(255 255 255/.07) 0 3px,transparent 3px 30px),
+  repeating-linear-gradient(115deg,rgb(255 255 255/.045) 0 3px,transparent 3px 30px),
   linear-gradient(135deg,var(--kashima-deep),var(--kashima) 52%,var(--kashima-bright));
  box-shadow:0 18px 38px rgb(168 12 36/.36);
 }
-.side::after{
- content:"";position:absolute;z-index:-1;right:-4.5rem;bottom:-6rem;
- width:15rem;height:15rem;border-radius:50%;
- border:2.2rem solid rgb(255 255 255/.14);
+.motif{position:absolute;z-index:0;right:-3.4rem;bottom:-3.2rem;width:21rem;height:21rem;color:#fff;opacity:.15;pointer-events:none}
+.side::after,.clubhead::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(100deg,rgb(0 0 0/.22),transparent 62%),linear-gradient(0deg,rgb(0 0 0/.16),transparent 45%);
 }
+.side>*:not(.motif),.clubhead>*:not(.motif){position:relative;z-index:2}
 .club{font-size:1.08rem;font-weight:900;letter-spacing:.14em;margin-bottom:.45rem}
 .when{font-size:1.18rem;font-weight:800;line-height:1.5}
 .venue{font-size:1rem;font-weight:500;line-height:1.6;color:#eef2f8}
@@ -168,22 +169,18 @@ p{margin:.6rem 0}
 .clubhead.kashima{
  background:
   radial-gradient(30rem 18rem at 112% -30%,rgb(255 130 150/.55),transparent 60%),
-  repeating-linear-gradient(115deg,rgb(255 255 255/.07) 0 3px,transparent 3px 34px),
+  repeating-linear-gradient(115deg,rgb(255 255 255/.045) 0 3px,transparent 3px 34px),
   linear-gradient(125deg,var(--kashima-deep),var(--kashima) 55%,var(--kashima-bright));
  box-shadow:0 20px 42px rgb(168 12 36/.38);
 }
 .clubhead.mito{
  background:
   radial-gradient(30rem 18rem at 112% -30%,rgb(125 180 255/.55),transparent 60%),
-  repeating-linear-gradient(115deg,rgb(255 255 255/.07) 0 3px,transparent 3px 34px),
+  repeating-linear-gradient(115deg,rgb(255 255 255/.045) 0 3px,transparent 3px 34px),
   linear-gradient(125deg,var(--mito-deep),var(--mito) 55%,var(--mito-bright));
  box-shadow:0 20px 42px rgb(18 63 158/.40);
 }
-.clubhead::after{
- content:"";position:absolute;z-index:-1;right:-5rem;bottom:-7.5rem;
- width:17rem;height:17rem;border-radius:50%;
- border:2.6rem solid rgb(255 255 255/.15);
-}
+.clubhead .motif{right:-2.2rem;bottom:-7.5rem;width:23rem;height:23rem;opacity:.14}
 .clubhead .name{font-size:clamp(2.3rem,7.5vw,3.3rem);font-weight:900;line-height:1.18;letter-spacing:.02em;text-shadow:0 2px 16px rgb(0 0 0/.28)}
 .clubhead .meta{font-weight:700;margin-top:.8rem;font-size:1.12rem;line-height:1.7;color:#f2f5fa}
 .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin:1.2rem 0 .4rem}
@@ -347,6 +344,65 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:.98rem;color:var(--muted
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="motif-dragon" viewBox="0 0 420 420">
+ <g fill="currentColor">
+  <!-- 尾の炎 -->
+  <path d="M62 322C32 304 22 270 38 238c6 24 18 34 28 40-8-26 0-50 22-68-4 30 8 48 24 58-20 14-28 36-20 62-10 0-21-3-30-8Z"/>
+  <!-- 背びれ -->
+  <path d="M118 300l-26-34 40 12ZM176 332l-14-42 34 24ZM252 340l-2-44 28 32ZM322 306l10-44 20 38ZM356 238l26-36 8 42ZM344 166l36-24-4 42Z"/>
+  <!-- たてがみ -->
+  <path d="M322 116l-44-30 14 40-38-16 26 34-34-4 30 26Z"/>
+  <!-- 角 -->
+  <path d="M332 106C314 82 292 70 266 72c22 12 36 28 44 48Z"/>
+  <path d="M314 122c-22-16-44-20-66-14 20 6 34 18 42 34Z"/>
+  <!-- 頭 -->
+  <path d="M316 130l42-36 44 10-28 20 26 10-40 14-34 12c-14-8-18-20-10-30Z"/>
+  <path d="M326 160l44 2-26 20-26-10Z"/>
+  <path d="M352 96l10-26 12 24Z"/>
+ </g>
+ <!-- 胴体 -->
+ <path d="M92 324c58 34 160 34 220-12 50-38 54-96 14-128-34-27-86-22-112 10-22 27-14 62 18 74 26 10 52-4 56-28" fill="none" stroke="currentColor" stroke-width="37" stroke-linecap="round"/>
+ <path d="M92 324c58 34 160 34 220-12 50-38 54-96 14-128-34-27-86-22-112 10-22 27-14 62 18 74 26 10 52-4 56-28" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="37" stroke-dasharray="3 24"/>
+ <!-- 脚と爪 -->
+ <g fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M302 316c6 26 22 40 46 44" stroke-width="17"/>
+  <path d="M348 360l26 4M346 348l24-8M340 338l18-18" stroke-width="8"/>
+  <path d="M156 350c-4 24-18 38-40 44" stroke-width="17"/>
+  <path d="M116 394l-26 6M120 382l-24-6M128 372l-16-18" stroke-width="8"/>
+  <!-- ひげ -->
+  <path d="M394 116c18-6 28-18 32-36M386 140c20 6 32 18 36 36" stroke-width="6"/>
+ </g>
+ <circle cx="356" cy="118" r="6" fill="#000" fill-opacity=".35"/>
+ <circle cx="390" cy="108" r="4" fill="#000" fill-opacity=".35"/>
+</symbol>
+<symbol id="motif-stag" viewBox="0 0 420 420">
+ <g id="stag-antler" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round">
+  <path d="M190 162c-28-34-56-54-84-96-12-18-16-34-14-52"/>
+  <path d="M160 126c-20-10-34-28-38-52"/>
+  <path d="M134 102c-20-6-34-22-38-46"/>
+  <path d="M178 146c-22-2-40-12-52-30"/>
+  <path d="M194 154c-16-12-24-28-24-48"/>
+ </g>
+ <use href="#stag-antler" transform="matrix(-1 0 0 1 420 0)"/>
+ <g fill="currentColor">
+  <!-- 耳 -->
+  <path d="M172 182c-36-18-64-14-84 10 24 18 56 20 82 10Z"/>
+  <path d="M248 182c36-18 64-14 84 10-24 18-56 20-82 10Z"/>
+  <!-- 頭と首・肩 -->
+  <path d="M210 146c-36 0-54 34-50 76 3 34 16 66 34 92-30 22-52 52-62 106h156c-10-54-32-84-62-106 18-26 31-58 34-92 4-42-14-76-50-76Z"/>
+ </g>
+ <!-- 顔の陰影と胸の毛 -->
+ <path d="M210 170c-22 30-24 92-6 140-24-28-34-58-32-88 2-28 16-46 38-52Z" fill="#000" fill-opacity=".13"/>
+ <path d="M210 170c22 30 24 92 6 140 24-28 34-58 32-88-2-28-16-46-38-52Z" fill="#000" fill-opacity=".13"/>
+ <path d="M186 330l12 26 12-20 12 20 12-26 10 34c-22 10-46 10-68 0Z" fill="#000" fill-opacity=".13"/>
+ <circle cx="182" cy="224" r="7" fill="#000" fill-opacity=".4"/>
+ <circle cx="238" cy="224" r="7" fill="#000" fill-opacity=".4"/>
+ <path d="M192 320q18-12 36 0-4 18-18 20-14-2-18-20Z" fill="#000" fill-opacity=".4"/>
+</symbol>
+</defs>
+</svg>
 <header class="topbar">
  <div class="wordmark">茨城のサッカー</div>
 </header>
@@ -358,13 +414,13 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:.98rem;color:var(--muted
  <section>
   <h2>次の試合</h2>
   <div class="duel">
-   <article class="side mito">
+   <article class="side mito"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-dragon"/></svg>
     <div><div class="club">水戸ホーリーホック</div><div class="when">12月19日 14:00 キックオフ</div><div class="venue">水戸信用金庫スタジアム（那珂市）</div></div>
     <div><div class="fixture">水戸 vs FC東京</div><div class="count" data-countdown="2026-12-19T14:00:00+09:00"></div>
     <!-- 公式先発の発表後は、この欄を両チームの先発表示に差し替える -->
     <div class="lineup-status" id="lineup-status-mito" data-club="mito">先発メンバーは、試合開始の約2時間前に発表されます。</div></div>
    </article>
-   <article class="side kashima">
+   <article class="side kashima"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-stag"/></svg>
     <div><div class="club">鹿島アントラーズ</div><div class="when">12月19日 15:00 キックオフ</div><div class="venue">MUFGスタジアム（国立競技場、東京都）</div></div>
     <div><div class="fixture">鹿島 vs 東京ヴェルディ</div><div class="count" data-countdown="2026-12-19T15:00:00+09:00"></div>
     <!-- 公式先発の発表後は、この欄を両チームの先発表示に差し替える -->
@@ -403,7 +459,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:.98rem;color:var(--muted
 
 <!-- 鹿島 -->
 <div class="panel" id="panel-kashima">
- <div class="clubhead kashima"><div class="name">鹿島アントラーズ</div><div class="meta">明治安田J1リーグ 8位　勝ち点28　8勝4分け7敗　35得点32失点（12月16日終了時点）</div></div>
+ <div class="clubhead kashima"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-stag"/></svg><div class="name">鹿島アントラーズ</div><div class="meta">明治安田J1リーグ 8位　勝ち点28　8勝4分け7敗　35得点32失点（12月16日終了時点）</div></div>
  <div class="statgrid">
   <div class="stat"><div class="num">8位</div><div class="label">順位（19試合）</div></div>
   <div class="stat"><div class="num">28</div><div class="label">勝ち点</div></div>
@@ -478,7 +534,7 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:.98rem;color:var(--muted
 
 <!-- 水戸 -->
 <div class="panel" id="panel-mito">
- <div class="clubhead mito"><div class="name">水戸ホーリーホック</div><div class="meta">明治安田J1リーグ 16位　勝ち点20　5勝5分け9敗　18得点29失点（12月16日終了時点）</div></div>
+ <div class="clubhead mito"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-dragon"/></svg><div class="name">水戸ホーリーホック</div><div class="meta">明治安田J1リーグ 16位　勝ち点20　5勝5分け9敗　18得点29失点（12月16日終了時点）</div></div>
  <div class="statgrid">
   <div class="stat"><div class="num">16位</div><div class="label">順位（19試合）</div></div>
   <div class="stat"><div class="num">20</div><div class="label">勝ち点</div></div>
