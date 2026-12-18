@@ -10,7 +10,6 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function age(dob){if(!dob)return null;const b=new Date(dob+"T00:00:00"),n=new Date("2026-12-19T00:00:00");let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a;}
 function initials(p){return p.name.replace(/\s/g,"").slice(0,2);}
-function mins(p){const v=p.stats["出場時間"];return v?v[0]:"—";}
 function statVal(p,k){const v=p.stats[k];return v?v[0]:null;}
 function teamRank(key,p){const vals=team.players.map(x=>x[key]??-1);const v=p[key]??-1;return vals.filter(x=>x>v).length+1;}
 
@@ -70,7 +69,7 @@ function profileTab(p){
  const fields=[[p.h?p.h+" cm":"—","身長"],[a!=null?a+" 歳":"—","年齢"],[p.origin||"—","出身地"],[p.no??"—","背番号"],[DETAIL_LABEL[p.detail]||p.pos,"ポジション"],[p.w?p.w+" kg":"—","体重"]];
  if(p.foot&&p.foot!=="—")fields.push([p.foot,"利き足"]);
  if(p.nat)fields.push([p.nat,"国籍"]);
- return `<div class="mk-season"><div><strong>${p.apps}</strong><span>試合</span></div><div><strong>${p.goals}</strong><span>得点</span></div><div><strong>${p.assists??"—"}</strong><span>アシスト</span></div><div><strong>${esc(mins(p))}</strong><span>出場時間</span></div></div>
+ return `<div class="mk-season"><div><strong>${p.apps}</strong><span>試合</span></div><div><strong>${p.goals}</strong><span>得点</span></div><div><strong>${p.assists??"—"}</strong><span>アシスト</span></div></div>
  <div class="mk-profile-grid">${fields.map(f=>`<div><strong>${esc(f[0])}</strong><span>${esc(f[1])}</span></div>`).join("")}</div>
  <div class="mk-two"><div class="mk-box"><h4>ポジション</h4><p class="mk-pos-main">● 主要ポジション<br><strong>${esc(DETAIL_LABEL[p.detail]||p.pos)}</strong></p>${pitch(p)}</div>
  <div class="mk-box"><h4>選手紹介</h4><p class="mk-headline">${esc(p.headline)}</p>${p.intro.map(x=>`<p>${esc(x)}</p>`).join("")}
@@ -78,9 +77,8 @@ function profileTab(p){
 }
 function matchesTab(p){
  return `<div class="mk-box"><h4>今季の出場</h4>
- <div class="mk-season"><div><strong>${team.played}</strong><span>チーム試合数</span></div><div><strong>${p.apps}</strong><span>出場</span></div><div><strong>${p.goals}</strong><span>得点</span></div><div><strong>${esc(mins(p))}</strong><span>出場時間</span></div></div>
- <p>${esc(team.name)}はJ1 ${team.played}試合で${team.w}勝${team.d}分け${team.l}敗、${team.rank}位（勝ち点${team.pts}）です。${esc(p.name.replace(/\s/g,""))}はそのうち${p.apps}試合に出場しています。</p>
- <p class="mk-note">試合ごとの出場時間は、公式集計の範囲外のため掲載していません。成績は2026年12月17日時点です。</p></div>`;
+ <div class="mk-season"><div><strong>${team.played}</strong><span>チーム試合数</span></div><div><strong>${p.apps}</strong><span>出場</span></div><div><strong>${p.goals}</strong><span>得点</span></div></div>
+ <p>${esc(team.name)}はJ1 ${team.played}試合で${team.w}勝${team.d}分け${team.l}敗、${team.rank}位（勝ち点${team.pts}）です。${esc(p.name.replace(/\s/g,""))}はそのうち${p.apps}試合に出場しています。</p></div>`;
 }
 function statsTab(p){
  const rows=[["シュート総数（枠内シュート総数）","シュート"],["ゴール期待値","ゴール期待値"],["チャンスクリエイト総数","チャンスクリエイト"],["クロス総数（クロス成功率）","クロス"],["パス総数（パス成功率）","パス"],["ドリブル総数（ドリブル成功率）","ドリブル"],["タックル総数（タックル成功率）","タックル"],["インターセプト総数","インターセプト"],["クリア総数","クリア"],["デュエル勝利総数","デュエル勝利"],["空中戦勝利数（空中戦勝率）","空中戦勝利"],["総走行距離","総走行距離"],["総スプリント回数","スプリント"],["トップスピード","トップスピード km/h"],["クリーンシート総数","クリーンシート"],["セーブ総数 (セーブ率)","セーブ"],["PA内シュートセーブ率","PA内セーブ率"],["クロスキャッチ率","クロスキャッチ率"],["被ファウル総数","被ファウル"],["警告数","警告"],["退場数","退場"]];
@@ -93,8 +91,8 @@ function statsTab(p){
 }
 function recordTab(p){
  return `<div class="mk-box"><h4>成績</h4>
- <table class="mk-table"><thead><tr><th>大会</th><th>出場</th><th>得点</th><th>アシスト</th><th>出場時間</th></tr></thead>
- <tbody><tr><td>J1リーグ 2026/27</td><td>${p.apps}</td><td>${p.goals}</td><td>${p.assists??"—"}</td><td>${esc(mins(p))}</td></tr></tbody></table>
+ <table class="mk-table"><thead><tr><th>大会</th><th>出場</th><th>得点</th><th>アシスト</th></tr></thead>
+ <tbody><tr><td>J1リーグ 2026/27</td><td>${p.apps}</td><td>${p.goals}</td><td>${p.assists??"—"}</td></tr></tbody></table>
  <div class="mk-ranks"><div><strong>チーム内 ${teamRank("apps",p)}位</strong><span>出場</span></div><div><strong>チーム内 ${teamRank("goals",p)}位</strong><span>得点</span></div><div><strong>チーム内 ${teamRank("assists",p)}位</strong><span>アシスト</span></div></div>
  <p>${esc(team.name)}は${team.rank}位、勝ち点${team.pts}（${team.w}勝${team.d}分け${team.l}敗、${team.gf}得点${team.ga}失点）です。</p></div>`;
 }
