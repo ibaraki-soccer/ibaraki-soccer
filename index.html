@@ -436,8 +436,19 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .live-events li{grid-template-columns:4.6rem minmax(0,1fr);font-size:.94rem}
 }
 
+
+/* 水戸の龍の顔を文字と重ねない */
+.side.mito{background-repeat:no-repeat;background-size:100% 100%,auto 118%;background-position:0 0,54% 100%}
+.side.mito .club,.side.mito .when,.side.mito .venue,.side.mito .fixture{max-width:63%}
+.side.mito::after{background:linear-gradient(90deg,rgb(6 20 70/.5),rgb(6 20 70/.12) 68%,transparent)}
+
+@media (max-width:760px){
+ .clubhead.mito{padding-right:30%;background-repeat:no-repeat;background-size:100% 100%,auto 125%;background-position:0 0,right -6.5rem center}
+ .clubhead.mito .name{font-size:1.5rem}
+ .clubhead.mito .meta{font-size:.92rem;line-height:1.55}
+}
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261219p">
+<link rel="stylesheet" href="meikan/style.css?v=20261219q">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -903,8 +914,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261219p";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219p";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261219q";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219q";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
