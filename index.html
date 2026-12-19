@@ -208,12 +208,14 @@ table{
 }
 th,td{padding:.85rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th{background:var(--ink);color:#fff;font-weight:800;font-size:.98rem;letter-spacing:.06em;border-bottom:0}
-td.team,th.team{text-align:left;font-weight:700;white-space:normal}
+td.team,th.team{text-align:left;font-weight:700;white-space:nowrap}
 td:last-child{font-weight:900;font-size:1.25rem}
 tbody tr:nth-child(even) td{background:var(--surface2)}
 tbody tr:last-child td{border-bottom:0}
-tr.hl-k td{background:var(--kashima-tint)!important;box-shadow:inset 6px 0 0 var(--kashima-bright)}
-tr.hl-m td{background:var(--mito-tint)!important;box-shadow:inset 6px 0 0 var(--mito-bright)}
+tr.hl-k td{background:var(--kashima-tint)!important}
+tr.hl-m td{background:var(--mito-tint)!important}
+tr.hl-k td:first-child{box-shadow:inset 6px 0 0 var(--kashima-bright)}
+tr.hl-m td:first-child{box-shadow:inset 6px 0 0 var(--mito-bright)}
 tr.hl-k td.team{color:var(--kashima);font-weight:900}
 tr.hl-m td.team{color:var(--mito);font-weight:900}
 .bar{height:.5rem;background:#d9e0ea;border-radius:3px;margin-top:.45rem;overflow:hidden;max-width:11rem}
@@ -307,12 +309,18 @@ footer{padding:2rem clamp(1rem,4vw,3rem) 3rem;font-size:.98rem;color:var(--muted
  .side{min-height:0;padding:1.4rem 1.35rem 1.5rem;gap:1.35rem}
  .statgrid{grid-template-columns:repeat(2,1fr)}
  .hide-sm{display:none}
- th,td{padding:.8rem .32rem}
+ th,td{padding:.75rem .2rem}
+ th{font-size:.74rem;letter-spacing:-.02em}
  table{font-size:1rem;table-layout:fixed}
- th:nth-child(1),td:nth-child(1){width:3.1rem}
- th:nth-child(3),td:nth-child(3){width:3.4rem}
- th:nth-child(9),td:nth-child(9){width:4.9rem}
- th:nth-child(10),td:nth-child(10){width:4.4rem}
+ th:nth-child(1),td:nth-child(1){width:10%}
+ th:nth-child(2),td:nth-child(2){width:52%}
+ th:nth-child(3),td:nth-child(3){width:10%}
+ th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5),th:nth-child(6),td:nth-child(6),th:nth-child(7),td:nth-child(7),th:nth-child(8),td:nth-child(8){width:0}
+ th:nth-child(9),td:nth-child(9){width:15%}
+ th:nth-child(10),td:nth-child(10){width:13%}
+ td.team{font-size:min(.98rem,4vw);letter-spacing:-.02em}
+ td:last-child{font-size:1.15rem}
+ .bar{max-width:none}
  .tabs{padding-left:.3rem;padding-right:.3rem;gap:.12rem}
  .tabs button{font-size:.84rem;min-height:3.7rem;letter-spacing:-.03em;padding:.6rem 0}
  .row,.row:has(.score){
@@ -376,11 +384,12 @@ section p.note,section p.big,section p:has(>a:only-child){text-indent:0}
 .row .date,.row>span:last-child:not(.score){word-break:normal;overflow-wrap:anywhere}
 @media (max-width:760px){
  table{font-size:.97rem}
- th:nth-child(1),td:nth-child(1){width:2.7rem}
- th:nth-child(3),td:nth-child(3){width:3.1rem}
- th:nth-child(9),td:nth-child(9){width:4.3rem}
- th:nth-child(10),td:nth-child(10){width:3.9rem}
- td.team{line-height:1.45}
+ th:nth-child(1),td:nth-child(1){width:10%}
+ th:nth-child(2),td:nth-child(2){width:52%}
+ th:nth-child(3),td:nth-child(3){width:10%}
+ th:nth-child(9),td:nth-child(9){width:15%}
+ th:nth-child(10),td:nth-child(10){width:13%}
+ td.team{line-height:1.45;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 }
 
 /* 横はみ出し防止 */
@@ -428,7 +437,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 }
 
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261219o">
+<link rel="stylesheet" href="meikan/style.css?v=20261219p">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -754,12 +763,12 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 <h2>これからの試合</h2>
 <div class="rows">
 <div class="row"><span class="date">12月23日 19:00</span><span class="match">清水エスパルス vs <span class="tag-k">鹿島</span></span><span>天皇杯準々決勝（メルカリスタジアム）</span></div>
-<div class="row"><span class="date">12月27日 15:05</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯準決勝</span></div>
-<div class="row"><span class="date">2027年1月1日 13:45</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯決勝</span></div>
+<div class="row"><span class="date">12月27日 15:05</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯準決勝（フクダ電子アリーナ）</span></div>
+<div class="row"><span class="date">2027年1月1日 13:45</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯決勝（MUFGスタジアム）</span></div>
 <div class="row"><span class="date">2027年2月9日 19:00（日本時間）</span><span class="match">大田ハナ・シチズン vs <span class="tag-k">鹿島</span></span><span>AFCチャンピオンズリーグエリート（韓国・大田）</span></div>
 <div class="row"><span class="date">2027年2月13日 13:00</span><span class="match"><span class="tag-k">鹿島</span> vs <span class="tag-m">水戸</span></span><span>J1第21節（メルカリスタジアム）</span></div>
 </div>
-<p class="note">天皇杯準決勝と決勝は、鹿島が勝ち進んだ場合の日程です。会場は準々決勝がメルカリスタジアム、準決勝がフクダ電子アリーナ、決勝がMUFGスタジアム（国立競技場）です。</p>
+<p class="note">天皇杯準決勝と決勝は、鹿島が勝ち進んだ場合の日程です。決勝のMUFGスタジアムは国立競技場です。</p>
 </section>
 <section>
 <h2>最近の結果</h2>
@@ -894,8 +903,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261219o";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219o";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261219p";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219p";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
