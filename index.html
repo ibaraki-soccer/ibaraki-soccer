@@ -447,8 +447,31 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .clubhead.mito .name{font-size:1.5rem}
  .clubhead.mito .meta{font-size:.92rem;line-height:1.55}
 }
+
+/* 鹿島の鹿の顔を文字と重ねない */
+.side.kashima{background-color:#ac020c;background-repeat:no-repeat;background-size:100% 100%,auto 34rem;background-position:0 0,right -3rem top -8rem}
+.side.kashima .club,.side.kashima .when,.side.kashima .venue{max-width:60%}
+.side.kashima .fixture{max-width:68%}
+.side.kashima::after,.clubhead.kashima::after{background:linear-gradient(90deg,rgb(70 4 12/.5),rgb(70 4 12/.12) 68%,transparent),linear-gradient(0deg,rgb(60 3 10/.55),transparent 45%)}
+.clubhead.kashima{background-color:#ac020c;background-repeat:no-repeat;background-size:100% 100%,auto 26rem;background-position:0 0,right -1rem top -7rem}
+
+@media (min-width:761px){
+ .side.kashima{background-size:100% 100%,auto 40rem;background-position:0 0,right -4rem top -10rem}
+ .clubhead.kashima{background-size:100% 100%,auto 30rem;background-position:0 0,right -1rem top -8.5rem}
+}
+
+@media (max-width:400px){
+ .side.kashima .fixture{font-size:1.55rem}
+}
+
+@media (max-width:760px){
+ .side.kashima{background-position:0 0,right -4rem top -8rem}
+ .clubhead.kashima{padding-right:32%}
+ .clubhead.kashima .name{font-size:1.4rem}
+ .clubhead.kashima .meta{font-size:.92rem;line-height:1.55}
+}
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261219q">
+<link rel="stylesheet" href="meikan/style.css?v=20261219r">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -914,8 +937,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261219q";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219q";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261219r";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219r";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
