@@ -400,8 +400,35 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 *{overflow-wrap:anywhere}
 .big,h2,h3{word-break:normal}
 .columns>div,.duel>div{min-width:0;max-width:100%}
+
+/* タイトルページ試合速報・途中経過 */
+.live-progress{margin-top:1rem;background:rgb(0 0 0/.34);border:1px solid rgb(255 255 255/.5);border-radius:16px;padding:1rem 1rem .9rem;color:#fff;backdrop-filter:blur(2px)}
+.live-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.live-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.28rem .8rem;border-radius:999px;background:#fff;color:#101318;font-size:.95rem;font-weight:900;letter-spacing:.04em;line-height:1.4}
+.live-badge::before{content:"";width:.62rem;height:.62rem;border-radius:50%;background:#137a34;flex:none}
+.live-badge.is-live::before{background:#e01030;box-shadow:0 0 0 .28rem rgb(224 16 48/.28)}
+.live-updated{font-size:.88rem;font-weight:700;color:#eef2f8}
+.live-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.95rem 0 .2rem;padding:0;position:relative}
+.live-steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:.42rem;height:3px;border-radius:3px;background:rgb(255 255 255/.38)}
+.live-steps li{position:relative;text-align:center;font-size:.86rem;font-weight:800;line-height:1.35;color:#dbe4f0;padding-top:1.25rem;word-break:keep-all}
+.live-steps li::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:.9rem;height:.9rem;border-radius:50%;background:rgb(255 255 255/.35);border:2px solid rgb(255 255 255/.65);box-sizing:border-box}
+.live-steps li.done{color:#fff}
+.live-steps li.done::before{background:#fff;border-color:#fff}
+.live-steps li.current{color:#fff}
+.live-steps li.current::before{background:#ffd23f;border-color:#fff;box-shadow:0 0 0 .3rem rgb(255 210 63/.32)}
+.live-events{list-style:none;margin:.75rem 0 0;padding:.7rem 0 0;border-top:1px solid rgb(255 255 255/.35);display:grid;gap:.45rem}
+.live-events li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.65rem;align-items:baseline;font-size:.98rem;font-weight:700;line-height:1.55}
+.live-events time{justify-self:start;padding:.08rem .55rem;border-radius:999px;background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.4);font-size:.86rem;font-weight:900;white-space:nowrap}
+.live-events .goal{font-weight:900}
+.live-note{margin:.7rem 0 0;font-size:.95rem;font-weight:600;line-height:1.65;color:#f2f5fa;text-indent:0}
+@media (max-width:760px){
+ .live-progress{padding:.9rem .85rem .85rem}
+ .live-steps li{font-size:.8rem}
+ .live-events li{grid-template-columns:4.6rem minmax(0,1fr);font-size:.94rem}
+}
+
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261219n">
+<link rel="stylesheet" href="meikan/style.css?v=20261219o">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -472,17 +499,40 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 <!-- ホーム -->
 <div class="panel active" id="panel-home">
  <section>
-  <h2>試合結果速報</h2>
+  <h2>試合速報・途中経過</h2>
   <div class="duel">
    <article class="side mito"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-dragon"/></svg>
     <div><div class="club">水戸ホーリーホック</div><div class="when">12月19日 試合終了</div><div class="venue">水戸信用金庫スタジアム（那珂市）</div></div>
     <div><div class="fixture">水戸 0対0 FC東京</div><div class="count">引き分け</div>
-    <div class="lineup-status" id="lineup-status-mito" data-club="mito"><div class="ls-title">試合終了</div><div class="ls-team">得点者はいません。水戸は首位FC東京を無失点に抑え、6戦無敗で年内のリーグ戦を終えました。</div></div></div>
+    <!-- 速報・途中経過 水戸 data-live-state は before/live/halftime/second-half/finished で更新する -->
+    <div class="live-progress" id="live-mito" data-club="mito" data-live-state="finished" aria-label="水戸対FC東京の途中経過">
+     <div class="live-head"><span class="live-badge">試合終了</span><span class="live-updated">12月19日 更新</span></div>
+     <ol class="live-steps" aria-label="試合の進行"><li class="done">前半</li><li class="done">前半終了</li><li class="done">後半</li><li class="current">試合終了</li></ol>
+     <ul class="live-events">
+      <li><time>前半終了</time><span>水戸 0対0 FC東京</span></li>
+      <li><time>後半開始</time><span>水戸 0対0 FC東京</span></li>
+      <li><time>試合終了</time><span class="goal">水戸 0対0 FC東京　得点者はいません</span></li>
+     </ul>
+     <p class="live-note">首位FC東京を無失点に抑え、6戦無敗で年内のリーグ戦を終えました。</p>
+    </div></div>
    </article>
    <article class="side kashima"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-stag"/></svg>
     <div><div class="club">鹿島アントラーズ</div><div class="when">12月19日 試合終了</div><div class="venue">MUFGスタジアム（国立競技場、東京都）</div></div>
     <div><div class="fixture">鹿島 2対1 東京ヴェルディ</div><div class="count">鹿島の勝利</div>
-    <div class="lineup-status" id="lineup-status-kashima" data-club="kashima"><div class="ls-title">試合終了</div><div class="ls-team">得点者はレオ セアラ（20分）と松村優太（38分）。東京ヴェルディは65分にオウンゴールで1点を返しました。鹿島は2連勝です。</div></div></div>
+    <!-- 速報・途中経過 鹿島 data-live-state は before/live/halftime/second-half/finished で更新する -->
+    <div class="live-progress" id="live-kashima" data-club="kashima" data-live-state="finished" aria-label="鹿島対東京ヴェルディの途中経過">
+     <div class="live-head"><span class="live-badge">試合終了</span><span class="live-updated">12月19日 更新</span></div>
+     <ol class="live-steps" aria-label="試合の進行"><li class="done">前半</li><li class="done">前半終了</li><li class="done">後半</li><li class="current">試合終了</li></ol>
+     <ul class="live-events">
+      <li><time>20分</time><span class="goal">レオ セアラ（鹿島）　鹿島 1対0 東京ヴェルディ</span></li>
+      <li><time>38分</time><span class="goal">松村優太（鹿島）　鹿島 2対0 東京ヴェルディ</span></li>
+      <li><time>前半終了</time><span>鹿島 2対0 東京ヴェルディ</span></li>
+      <li><time>後半開始</time><span>鹿島 2対0 東京ヴェルディ</span></li>
+      <li><time>65分</time><span class="goal">オウンゴール（東京ヴェルディ）　鹿島 2対1 東京ヴェルディ</span></li>
+      <li><time>試合終了</time><span class="goal">鹿島 2対1 東京ヴェルディ</span></li>
+     </ul>
+     <p class="live-note">鹿島は2連勝です。</p>
+    </div></div>
    </article>
   </div>
   <p class="note">12月19日のJ1第20節は両試合とも終了しました。水戸は16位・勝ち点21、鹿島は8位・勝ち点31です。</p>
@@ -844,8 +894,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261219n";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219n";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261219o";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219o";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
