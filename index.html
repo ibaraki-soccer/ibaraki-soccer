@@ -401,7 +401,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 .big,h2,h3{word-break:normal}
 .columns>div,.duel>div{min-width:0;max-width:100%}
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261219l">
+<link rel="stylesheet" href="meikan/style.css?v=20261219m">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -551,8 +551,8 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
   <div class="pitch"><div class="lineup">
    <div class="formation">4-4-2</div>
    <div class="line"><span>レオ セアラ</span><span>吉田湊海</span></div>
-   <div class="line"><span>松村優太</span><span>三竿健斗</span><span>柴崎岳</span><span>ヤン マテウス</span></div>
-   <div class="line"><span>小川諒也</span><span>植田直通</span><span>元砂晏翔仁ウデンバ</span><span>広瀬陸斗</span></div>
+   <div class="line"><span>松村優太</span><span>三竿健斗</span><span>柴崎岳</span><span>ヤン<br>マテウス</span></div>
+   <div class="line"><span>小川諒也</span><span>植田直通</span><span style="font-size:.78rem">元砂晏翔仁<br>ウデンバ</span><span>広瀬陸斗</span></div>
    <div class="line"><span>早川友基</span></div>
   </div></div>
   <p class="note">控えは山田大樹、千田海人、関川郁万、津久井佳祐、マテウス ブエノ、エウベル、林晴己、徳田誉、チャヴリッチです。</p>
@@ -840,8 +840,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261219l";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219l";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261219m";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219m";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
