@@ -429,11 +429,14 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 .live-events li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.65rem;align-items:baseline;font-size:.98rem;font-weight:700;line-height:1.55}
 .live-events time{justify-self:start;padding:.08rem .55rem;border-radius:999px;background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.4);font-size:.86rem;font-weight:900;white-space:nowrap}
 .live-events .goal{font-weight:900}
+.live-events .goal-scorer,.live-events .goal-score{display:block}
+.live-events .goal-score{font-weight:700;color:#eef2f8}
 .live-note{margin:.7rem 0 0;font-size:.95rem;font-weight:600;line-height:1.65;color:#f2f5fa;text-indent:0}
 @media (max-width:760px){
- .live-progress{padding:.9rem .85rem .85rem}
+ .live-progress{padding:.9rem .75rem .85rem}
  .live-steps li{font-size:.8rem}
- .live-events li{grid-template-columns:4.6rem minmax(0,1fr);font-size:.94rem}
+ .live-events li{grid-template-columns:4.15rem minmax(0,1fr);gap:.5rem;font-size:.92rem}
+ .live-events time{font-size:.8rem;padding:.08rem .4rem}
 }
 
 
@@ -471,7 +474,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .clubhead.kashima .meta{font-size:.92rem;line-height:1.55}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261219r">
+<link rel="stylesheet" href="meikan/style.css?v=20261219s">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -554,7 +557,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <ul class="live-events">
       <li><time>前半終了</time><span>水戸 0対0 FC東京</span></li>
       <li><time>後半開始</time><span>水戸 0対0 FC東京</span></li>
-      <li><time>試合終了</time><span class="goal">水戸 0対0 FC東京　得点者はいません</span></li>
+      <li><time>試合終了</time><span class="goal"><span class="goal-scorer">得点者はいません</span><span class="goal-score">水戸 0対0 FC東京</span></span></li>
      </ul>
      <p class="live-note">首位FC東京を無失点に抑え、6戦無敗で年内のリーグ戦を終えました。</p>
     </div></div>
@@ -567,11 +570,11 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <div class="live-head"><span class="live-badge">試合終了</span><span class="live-updated">12月19日 更新</span></div>
      <ol class="live-steps" aria-label="試合の進行"><li class="done">前半</li><li class="done">前半終了</li><li class="done">後半</li><li class="current">試合終了</li></ol>
      <ul class="live-events">
-      <li><time>20分</time><span class="goal">レオ セアラ（鹿島）　鹿島 1対0 東京ヴェルディ</span></li>
-      <li><time>38分</time><span class="goal">松村優太（鹿島）　鹿島 2対0 東京ヴェルディ</span></li>
+      <li><time>20分</time><span class="goal"><span class="goal-scorer">レオ セアラ（鹿島）</span><span class="goal-score">鹿島 1対0 東京ヴェルディ</span></span></li>
+      <li><time>38分</time><span class="goal"><span class="goal-scorer">松村優太（鹿島）</span><span class="goal-score">鹿島 2対0 東京ヴェルディ</span></span></li>
       <li><time>前半終了</time><span>鹿島 2対0 東京ヴェルディ</span></li>
       <li><time>後半開始</time><span>鹿島 2対0 東京ヴェルディ</span></li>
-      <li><time>65分</time><span class="goal">オウンゴール（東京ヴェルディ）　鹿島 2対1 東京ヴェルディ</span></li>
+      <li><time>65分</time><span class="goal"><span class="goal-scorer">オウンゴール（東京ヴェルディ）</span><span class="goal-score">鹿島 2対1 東京ヴェルディ</span></span></li>
       <li><time>試合終了</time><span class="goal">鹿島 2対1 東京ヴェルディ</span></li>
      </ul>
      <p class="live-note">鹿島は2連勝です。</p>
@@ -937,8 +940,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261219r";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219r";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261219s";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261219s";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
